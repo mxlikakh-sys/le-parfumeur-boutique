@@ -306,6 +306,7 @@ export default function App(){
     const q=query.trim().toLowerCase();
     let list = ALL_FAMILIES.filter(f=>{
       if(category==='Étuis') return false;
+      if(category==='Classique' && f.tier!=='Classique') return false;
       if(category==='Luxe' && f.tier!=='Luxe') return false;
       if(category==='Classique Femme' && !(f.tier==='Classique' && f.gender==='Femme')) return false;
       if(category==='Classique Homme' && !(f.tier==='Classique' && f.gender==='Homme')) return false;
@@ -362,7 +363,8 @@ export default function App(){
   function changeQty(id:string,delta:number){ setCart(prev=>prev.map(i=>i.product.id===id?{...i,qty:Math.max(0,i.qty+delta)}:i).filter(i=>i.qty>0)); }
   function remove(id:string){ setCart(prev=>prev.filter(i=>i.product.id!==id)); }
   function goShop(){ document.getElementById('boutique')?.scrollIntoView({behavior:'smooth'}); }
-  function goClassics(){ setCategory('Tous'); setSize(70); setSort('pertinence'); goShop(); }
+  function goClassics(){ setCategory('Classique'); setSize('Tous'); setSort('pertinence'); goShop(); }
+  function goGamme(c:Category){ setCategory(c); setSize('Tous'); setSort('pertinence'); goShop(); }
 
   function openDetail(f:Family){ setDetailFamily(f); setDetailSize(undefined); }
 
@@ -571,8 +573,8 @@ export default function App(){
             <LogoMark size={44}/>
             <span className="min-w-0 leading-none"><span className="gold-text block font-serif-luxe text-[24px] font-bold tracking-[.02em] sm:text-[28px]">Le ParfumeuR</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[.28em] text-white sm:text-[10px]">CHOGAN · OLFAZETA</span></span>
           </a>
-          <nav className="hidden items-center gap-7 text-[13px] font-semibold tracking-wide lg:flex">
-            <a href="#boutique" className="hover:text-[#E8C96A]">BOUTIQUE</a><a href="#classiques" className="hover:text-[#E8C96A]">CLASSIQUES</a><a href="#luxe" className="hover:text-[#E8C96A]">LUXE</a><a href="#commander" className="hover:text-[#E8C96A]">COMMENT COMMANDER</a><a href="#paiement" className="hover:text-[#E8C96A]">PAIEMENT &amp; LIVRAISON</a><a href="#contact" className="hover:text-[#E8C96A]">CONTACT</a>
+          <nav className="hidden items-center gap-5 text-[12px] font-semibold tracking-wide lg:flex">
+            <a href="#boutique" className="hover:text-[#E8C96A]">BOUTIQUE</a><button type="button" onClick={goClassics} className="font-semibold tracking-wide hover:text-[#E8C96A]">GAMME CLASSIQUE À 35 €</button><button type="button" onClick={()=>goGamme('Luxury')} className="font-semibold tracking-wide hover:text-[#E8C96A]">GAMME LUXURY</button><button type="button" onClick={()=>goGamme('Luxe')} className="font-semibold tracking-wide hover:text-[#E8C96A]">GAMME LUXE</button><a href="#commander" className="hover:text-[#E8C96A]">COMMENT COMMANDER</a><a href="#paiement" className="hover:text-[#E8C96A]">PAIEMENT &amp; LIVRAISON</a><a href="#contact" className="hover:text-[#E8C96A]">CONTACT</a>
           </nav>
           <div className="flex items-center gap-2">
             <button onClick={()=>setCartOpen(true)} className="gold-btn relative flex items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-bold sm:px-4" aria-label="Ouvrir le panier">
@@ -590,10 +592,11 @@ export default function App(){
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-[#E8C96A]"><Sparkles size={13}/> PARFUMS INSPIRÉS · ORIGINAUX CHOGAN / OLFAZETA</span>
             <h1 className="gold-text mt-5 font-serif-luxe text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[.92]">Le ParfumeuR</h1>
             <p className="mt-4 font-serif-luxe text-[clamp(1.6rem,4vw,2.5rem)] font-semibold leading-tight text-white">Parfumez-vous sans vous ruiner.</p>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#B9B2A0] sm:text-lg">CHOGAN — <strong className="text-white">L’élégance peut être abordable.</strong> Une boutique noire et or, des classiques à partir de <strong className="text-[#E8C96A]">11,90&nbsp;€ en 15 ml</strong> et une sélection luxe. Choisissez votre inspiration, votre format, et commandez en quelques minutes.</p>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#B9B2A0] sm:text-lg">CHOGAN — <strong className="text-white">L’élégance peut être abordable.</strong> Des classiques à partir de <strong className="text-[#E8C96A]">11,90&nbsp;€ en 15 ml</strong> et une sélection luxe. Choisissez votre inspiration, votre format, et commandez en quelques minutes.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button onClick={goShop} className="gold-btn inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold">Voir la boutique <ArrowRight size={16}/></button>
-              <button onClick={goClassics} className="rounded-full border border-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#E8C96A]">Classiques à 35 €</button>
+              <button onClick={goClassics} className="gold-btn inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-sm font-bold">Gamme classique à 35 € <ArrowRight size={16}/></button>
+              <button onClick={()=>goGamme('Luxury')} className="rounded-full border border-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#E8C96A]">Gamme luxury</button>
+              <button onClick={()=>goGamme('Luxe')} className="rounded-full border border-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#E8C96A]">Gamme luxe</button>
             </div>
             <div className="mt-7 grid max-w-lg grid-cols-3 divide-x divide-[#3A2F1B] border-y border-[#3A2F1B] py-4 text-center">
               <div><p className="font-serif-luxe text-2xl font-semibold text-[#E8C96A] sm:text-3xl">{ALL_FAMILIES.length}</p><p className="mt-1 text-sm uppercase tracking-widest text-[#B9B2A0]">Références</p></div>
