@@ -53,7 +53,7 @@ export function buildProducts(): Product[]{
   const addClassic=(list:[string,string,string][],g:Gender)=>{ list.forEach(([ref,name,brand])=>{ out.push({id:`${ref}-70`,ref,name,brand,gender:g,tier:'Classique',size:70,price:35}); out.push({id:`${ref}-30`,ref,name,brand,gender:g,tier:'Classique',size:30,price:18}); out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Classique',size:15,price:11.9}); }); };
   addClassic(CLASSIC_FEMME,'Femme'); addClassic(CLASSIC_HOMME,'Homme'); addClassic(CLASSIC_MIXTE,'Mixte');
   // Gamme Luxe (30/70 ml) : 15 ml + 30 ml + 70 ml. Gamme Luxury (50 ml) : 15 ml + 50 ml, tier 'Luxury'.
-  LUXE_30_70.forEach(([ref,name,brand,g,price30,price70,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxe',size:15,price:price15}); out.push({id:`${ref}-30`,ref,name,brand,gender:g,tier:'Luxe',size:30,price:price30}); out.push({id:`${ref}-70`,ref,name,brand,gender:g,tier:'Luxe',size:70,price:price70}); });
+  LUXE_30_70.forEach(([ref,name,brand,g,price30,price70,price15])=>{ const tier:Tier = g==='Mixte' ? 'Luxury' : 'Luxe'; /* Les Mixte de cette liste passent en Luxury Mixte (demande de Romain), prix et formats inchangés. */ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier,size:15,price:price15}); out.push({id:`${ref}-30`,ref,name,brand,gender:g,tier,size:30,price:price30}); out.push({id:`${ref}-70`,ref,name,brand,gender:g,tier,size:70,price:price70}); });
   LUXE_50.forEach(([ref,name,brand,g,price,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxury',size:15,price:price15}); out.push({id:`${ref}-50`,ref,name,brand,gender:g,tier:'Luxury',size:50,price,tag:'Édition 50 ml'}); });
   return out;
 }
@@ -91,13 +91,13 @@ export const RECHARGE_LUXE_PRODUCTS: Product[] = [
   { id:'RECHARGE-LUXE-113M', ref:'113M', name:'Sur La Route', brand:'Louis Vuitton', gender:'Homme', tier:'Recharge Luxe', size:15, price:17.9, group:'Homme Luxe' },
   { id:'RECHARGE-LUXE-136M', ref:'136M', name:'Dior Homme Intense', brand:'Dior', gender:'Homme', tier:'Recharge Luxe', size:15, price:17.9, group:'Homme Luxe' },
   { id:'RECHARGE-LUXE-164M', ref:'164M', name:'Paradigme', brand:'Prada', gender:'Homme', tier:'Recharge Luxe', size:15, price:17.9, group:'Homme Luxe' },
-  { id:'RECHARGE-LUXE-044U', ref:'044U', name:'Silver Mountain', brand:'Creed', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-073U', ref:'073U', name:'Himalaya', brand:'Creed', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-099U', ref:'099U', name:'Mandarino di Amalfi', brand:'Tom Ford', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-110U', ref:'110U', name:'Kirke', brand:'Tiziana Terenzi', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-114U', ref:'114U', name:'Ombre Nomade', brand:'Louis Vuitton', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-135U', ref:'135U', name:"Bois D'Argent", brand:'Dior', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
-  { id:'RECHARGE-LUXE-142U', ref:'142U', name:'Ombre Leather', brand:'Tom Ford', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxe' },
+  { id:'RECHARGE-LUXE-044U', ref:'044U', name:'Silver Mountain', brand:'Creed', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-073U', ref:'073U', name:'Himalaya', brand:'Creed', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-099U', ref:'099U', name:'Mandarino di Amalfi', brand:'Tom Ford', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-110U', ref:'110U', name:'Kirke', brand:'Tiziana Terenzi', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-114U', ref:'114U', name:'Ombre Nomade', brand:'Louis Vuitton', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-135U', ref:'135U', name:"Bois D'Argent", brand:'Dior', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
+  { id:'RECHARGE-LUXE-142U', ref:'142U', name:'Ombre Leather', brand:'Tom Ford', gender:'Mixte', tier:'Recharge Luxe', size:15, price:17.9, group:'Mixte Luxury' },
   { id:'RECHARGE-LUXE-109W', ref:'109W', name:"J'Adore L'Or", brand:'Dior', gender:'Femme', tier:'Recharge Luxe', size:15, price:17.9, group:'Femme Luxury' },
   { id:'RECHARGE-LUXE-123W', ref:'123W', name:'Good Girl Gone Bad', brand:'Kilian', gender:'Femme', tier:'Recharge Luxe', size:15, price:17.9, group:'Femme Luxury' },
   { id:'RECHARGE-LUXE-074M', ref:'074M', name:'Black Afgano', brand:'Nasomatto', gender:'Homme', tier:'Recharge Luxe', size:15, price:17.9, group:'Homme Luxury' },
