@@ -24,6 +24,11 @@ les articles, et dans « Métadonnées » : numéro LP-…, nom, téléphone, ad
 Pour que le client reçoive un reçu : Stripe → Paramètres → E-mails clients → « Paiements réussis ».
 Bancontact / Apple Pay / Google Pay : à activer dans Stripe → Paramètres → Moyens de paiement.
 
+## Gammes
+- Classiques (Femme, Homme, Mixte) : 15 / 30 / 70 ml
+- Luxe (Femme, Homme) : 15 / 30 / 70 ml
+- Luxury (Femme, Homme, Mixte) : 15 / 50 ml, et 15 / 30 / 70 ml pour certains Mixte
+
 ## Modifier la boutique
 - Produits et prix : `src/catalog.ts` (la boutique ET Stripe utilisent ces prix)
 - Textes et mise en page : `src/App.tsx`
