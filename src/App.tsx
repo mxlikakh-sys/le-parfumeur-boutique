@@ -32,6 +32,7 @@ import { CLASSIC_FEMME, CLASSIC_HOMME, CLASSIC_MIXTE, LUXE_30_70, LUXE_50, ALTER
 import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe50, DeliveryMethod } from './catalog';
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
 import luxuryMixteBlanc50Image from './assets/luxury-mixte-blanc-50ml.jpg';
+import luxuryMixteNoir50Image from './assets/luxury-mixte-noir-50ml.jpg';
 import luxeHomme70Image from './assets/7fd4f1c965a02d6f-img-u7534935108853254778-4.jpg';
 
 const CLASSIC_FEMME_IMAGES: Record<number, string> = {
@@ -71,6 +72,14 @@ const LUXURY_MIXTE_IMAGES: Record<number, string> = {
   30: luxuryMixteBlanc50Image,
   50: luxuryMixteBlanc50Image,
   70: luxuryMixteBlanc50Image,
+};
+
+// Luxury Mixte en noir (un parfum sur deux, pour varier).
+const LUXURY_MIXTE_NOIR_IMAGES: Record<number, string> = {
+  15: luxeHomme15Image,
+  30: luxuryMixteNoir50Image,
+  50: luxuryMixteNoir50Image,
+  70: luxuryMixteNoir50Image,
 };
 
 const LUXE_HOMME_IMAGES: Record<number, string> = {
@@ -237,6 +246,9 @@ function LogoMark({size=44}:{size?:number}){
 // avec le nom du parfum. Les nouvelles photos seront ajoutées plus tard.
 /* Emplacement sans image : cadre noir et or vide, avec juste le nom du parfum.
    Aucune photo, aucun flacon, aucune pastille de format. */
+// Luxury Mixte : on alterne blanc / noir dans l'ordre d'affichage (1er blanc, 2e noir, 3e blanc…).
+const LUXURY_MIXTE_NOIR_REFS = new Set(ALL_FAMILIES.filter(f=>f.tier==='Luxury' && f.gender==='Mixte').filter((_,i)=>i%2===1).map(f=>f.ref));
+
 function BottleVisual({ f, refNumber, size }: { f: Family; refNumber: string; size?: number }) {
   const photo = size !== undefined
     ? (f.tier === 'Classique'
@@ -248,7 +260,7 @@ function BottleVisual({ f, refNumber, size }: { f: Family; refNumber: string; si
       // Gamme Luxury : Femme = flacon blanc Olfazeta Luxury, Homme = noir, Mixte = flacon blanc seul.
       : f.tier === 'Luxury' && f.gender === 'Femme' ? LUXURY_FEMME_IMAGES[size]
       : f.tier === 'Luxury' && f.gender === 'Homme' ? LUXE_HOMME_IMAGES[size]
-      : f.tier === 'Luxury' && f.gender === 'Mixte' ? LUXURY_MIXTE_IMAGES[size] : undefined)
+      : f.tier === 'Luxury' && f.gender === 'Mixte' ? (LUXURY_MIXTE_NOIR_REFS.has(f.ref) ? LUXURY_MIXTE_NOIR_IMAGES[size] : LUXURY_MIXTE_IMAGES[size]) : undefined)
     : undefined;
   if (photo) {
     return (
