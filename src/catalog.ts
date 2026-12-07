@@ -2,11 +2,11 @@
 // Modifie les prix ICI : la boutique et Stripe utilisent les mêmes.
 
 export type Gender = 'Femme' | 'Homme' | 'Mixte';
-export type Tier = 'Classique' | 'Luxe' | 'Étui' | 'Recharge Luxe';
+export type Tier = 'Classique' | 'Luxe' | 'Luxury' | 'Étui' | 'Recharge Luxe';
 export type Product = { id:string; ref:string; name:string; brand:string; gender:Gender; tier:Tier; size:number; price:number; tag?:string; group?:string };
 export type CartItem = { product:Product; qty:number };
 export type Family = { key:string; ref:string; name:string; brand:string; gender:Gender; tier:Tier; variants:Product[] };
-export type Category = 'Tous' | 'Classique Femme' | 'Classique Homme' | 'Classique Mixte' | 'Luxe Femme' | 'Luxe Homme' | 'Luxe Mixte' | 'Luxe' | 'Étuis';
+export type Category = 'Tous' | 'Classique Femme' | 'Classique Homme' | 'Classique Mixte' | 'Luxe Femme' | 'Luxe Homme' | 'Luxe Mixte' | 'Luxe' | 'Luxury Femme' | 'Luxury Homme' | 'Luxury Mixte' | 'Luxury' | 'Étuis';
 
 export const CLASSIC_FEMME: [string,string,string][] = [
   ['006W','Opium','Yves Saint Laurent'],['007W',"J'Adore",'Dior'],['010W','Alien','Mugler'],['011W','Light Blue','Dolce & Gabbana'],['151W','Guilty','Gucci'],['014W','Manifesto','Yves Saint Laurent'],['019W','Lady Million','Paco Rabanne'],['023W','Hypnotic Poison','Dior'],['024W','Chanel N°5','Chanel'],['025W','For Her','Narciso Rodriguez'],['026W','Flower','Kenzo'],['027W','Trésor','Lancôme'],['028W','Angel','Mugler'],['029W',"L'Eau d'Issey",'Issey Miyake'],['030W','Miss Dior Chérie','Dior'],['040W','Hypnose','Lancôme'],['153W','Chloé','Chloé'],['142W','La Vie Est Belle','Lancôme'],['154W','Love Chloé','Chloé'],['166W','Crystal Noir','Versace'],['049W','Dolce','Dolce & Gabbana'],['051W','Coco Mademoiselle','Chanel'],['053W','Narciso','Narciso Rodriguez'],['055W','Black Opium','Yves Saint Laurent'],['056W','Ange ou Démon','Givenchy'],['057W','Omnia Améthyste','Bvlgari'],['136W','Hugo','Hugo Boss'],['064W','Omnia Indian Garnet','Bvlgari'],['067W','Olympéa','Paco Rabanne'],['070W','The One','Dolce & Gabbana'],['071W','Allure','Chanel'],['076W','Acqua di Gioia','Armani'],['158W','Flora','Gucci'],['080W','Si','Armani'],['081W','Classique Essence','Jean Paul Gaultier'],['082W','Signorina','Ferragamo'],['084W','Chance','Chanel'],['085W','Mon Paris','Yves Saint Laurent'],['090W','Poison Girl','Dior'],['159W','Burberry Women','Burberry'],['096W','Gabrielle','Chanel'],['097W','Amo','Ferragamo'],['098W','Joy','Dior'],['115W','Idole','Lancôme'],['116W','Yes I Am','Cacharel'],['119W','Scandal','Jean Paul Gaultier'],['120W','La Petite Robe Noire','Guerlain'],['121W',"L'Interdit",'Givenchy'],['133W','Paradoxe','Prada'],['145W','Dévotion','Dolce & Gabbana'],['148W','Goddess','Burberry'],['161W','Born In Roma Intense','Valentino'],
@@ -52,9 +52,9 @@ export function buildProducts(): Product[]{
   // Classiques : 15 ml 11,90 € / 30 ml 18 € / 70 ml 35 € — toutes les références. Pas de 50 ml pour les Classiques.
   const addClassic=(list:[string,string,string][],g:Gender)=>{ list.forEach(([ref,name,brand])=>{ out.push({id:`${ref}-70`,ref,name,brand,gender:g,tier:'Classique',size:70,price:35}); out.push({id:`${ref}-30`,ref,name,brand,gender:g,tier:'Classique',size:30,price:18}); out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Classique',size:15,price:11.9}); }); };
   addClassic(CLASSIC_FEMME,'Femme'); addClassic(CLASSIC_HOMME,'Homme'); addClassic(CLASSIC_MIXTE,'Mixte');
-  // Luxe 30/70 ml : 15 ml + 30 ml + 70 ml. Luxe 50 ml : 15 ml + 50 ml.
+  // Gamme Luxe (30/70 ml) : 15 ml + 30 ml + 70 ml. Gamme Luxury (50 ml) : 15 ml + 50 ml, tier 'Luxury'.
   LUXE_30_70.forEach(([ref,name,brand,g,price30,price70,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxe',size:15,price:price15}); out.push({id:`${ref}-30`,ref,name,brand,gender:g,tier:'Luxe',size:30,price:price30}); out.push({id:`${ref}-70`,ref,name,brand,gender:g,tier:'Luxe',size:70,price:price70}); });
-  LUXE_50.forEach(([ref,name,brand,g,price,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxe',size:15,price:price15}); out.push({id:`${ref}-50`,ref,name,brand,gender:g,tier:'Luxe',size:50,price,tag:'Édition 50 ml'}); });
+  LUXE_50.forEach(([ref,name,brand,g,price,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxury',size:15,price:price15}); out.push({id:`${ref}-50`,ref,name,brand,gender:g,tier:'Luxury',size:50,price,tag:'Édition 50 ml'}); });
   return out;
 }
 export const PRODUCTS = buildProducts();
