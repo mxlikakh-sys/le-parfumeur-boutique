@@ -31,7 +31,7 @@ import luxeHomme50Image from './assets/2d29d5607d8963c3-img-u7534935108853254778
 import { CLASSIC_FEMME, CLASSIC_HOMME, CLASSIC_MIXTE, LUXE_30_70, LUXE_50, ALTERNATE_REFS, buildProducts, PRODUCTS, groupProducts, ALL_FAMILIES, CASE_PRODUCTS, RECHARGE_PRODUCT, RECHARGE_LUXE_PRODUCTS, isRechargeLuxe, rechargeLuxeLabel, FREE_SHIPPING_THRESHOLD, HANDOVER_CITIES, DELIVERY_PRICES, PRODUCTS_BY_ID } from './catalog';
 import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe50, DeliveryMethod } from './catalog';
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
-import luxuryMixteBlancNoir50Image from './assets/luxury-mixte-blanc-noir-50ml.jpg';
+import luxuryMixteBlanc50Image from './assets/luxury-mixte-blanc-50ml.jpg';
 import luxeHomme70Image from './assets/7fd4f1c965a02d6f-img-u7534935108853254778-4.jpg';
 
 const CLASSIC_FEMME_IMAGES: Record<number, string> = {
@@ -65,12 +65,12 @@ const LUXURY_FEMME_IMAGES: Record<number, string> = {
   50: luxuryFemmeBlanc50Image,
 };
 
-// Luxury Mixte : photo des deux flacons Olfazeta Luxury (blanc et noir), car le flacon dépend du parfum.
+// Luxury Mixte : flacon blanc Olfazeta Luxury seul (découpé de la photo blanc + noir).
 const LUXURY_MIXTE_IMAGES: Record<number, string> = {
   15: luxeMixte15Image,
-  30: luxuryMixteBlancNoir50Image,
-  50: luxuryMixteBlancNoir50Image,
-  70: luxuryMixteBlancNoir50Image,
+  30: luxuryMixteBlanc50Image,
+  50: luxuryMixteBlanc50Image,
+  70: luxuryMixteBlanc50Image,
 };
 
 const LUXE_HOMME_IMAGES: Record<number, string> = {
@@ -245,7 +245,7 @@ function BottleVisual({ f, refNumber, size }: { f: Family; refNumber: string; si
       : f.tier === 'Luxe' && f.gender === 'Femme' ? CLASSIC_FEMME_IMAGES[size]
       : f.tier === 'Luxe' && f.gender === 'Homme' ? CLASSIC_HOMME_IMAGES[size]
       : f.tier === 'Luxe' && f.gender === 'Mixte' ? CLASSIC_MIXTE_IMAGES[size]
-      // Gamme Luxury : Femme = flacon blanc Olfazeta Luxury, Homme = noir, Mixte = photo blanc + noir.
+      // Gamme Luxury : Femme = flacon blanc Olfazeta Luxury, Homme = noir, Mixte = flacon blanc seul.
       : f.tier === 'Luxury' && f.gender === 'Femme' ? LUXURY_FEMME_IMAGES[size]
       : f.tier === 'Luxury' && f.gender === 'Homme' ? LUXE_HOMME_IMAGES[size]
       : f.tier === 'Luxury' && f.gender === 'Mixte' ? LUXURY_MIXTE_IMAGES[size] : undefined)
@@ -555,8 +555,8 @@ export default function App(){
             <div className="mt-1 flex min-h-[18px] items-center justify-center">{ALTERNATE_REFS[f.ref] ? <p className="text-xs font-semibold text-white/60">Aussi réf. {ALTERNATE_REFS[f.ref]}</p> : <span aria-hidden="true" />}</div>
             <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5">{getBadges(f).length>0 ? getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>) : <span aria-hidden="true" />}</div>
           </div>
-          <p className="mt-2 text-sm font-bold uppercase tracking-[.15em] text-white/80 sm:text-base">Inspiré de</p>
-          <p className="mt-0.5 font-serif-luxe text-2xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-3xl">{f.name}</p>
+          <p className="mt-2 font-serif-luxe text-2xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-3xl">{f.name}</p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-[.15em] text-white/80 [overflow-wrap:anywhere] sm:text-sm">Inspiré de {f.brand}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label={`Choisir le format pour ${f.name}`}>
             {cardVariants.map(v=>(
               <button key={v.id} type="button" onClick={(e)=>{ e.stopPropagation(); setSelectedSize(prev=>({...prev,[f.key]:v.size})); }} aria-pressed={p.size===v.size} className={`flex min-h-[44px] min-w-[52px] items-center justify-center rounded-lg border px-2 text-sm font-extrabold sm:min-w-[56px] ${p.size===v.size?'border-[#D4AF37] bg-black text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-black text-white hover:bg-[#221C0F]'}`}>
@@ -800,9 +800,8 @@ export default function App(){
               <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]/60"><BottleVisual f={f} refNumber={refNum} size={chosen.size} /><div className="bg-black px-4 py-3 text-center"><p className="text-sm text-[var(--muted)]">Produit original CHOGAN / OLFAZETA</p></div></div>
               <div className="min-w-0">
                 {getBadges(f).length>0 && <div className="flex flex-wrap gap-1.5">{getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>)}</div>}
-                <p className="mt-2 text-base font-bold uppercase tracking-[.15em] text-white/80">Inspiré de</p>
-                <h2 className="mt-1 font-serif-luxe text-4xl font-bold leading-none text-[#E8C96A] [overflow-wrap:anywhere] sm:text-5xl">{f.name}</h2>
-                <p className="mt-2 text-sm font-extrabold uppercase tracking-[.12em] text-white [overflow-wrap:anywhere]">{f.brand}</p>
+                <h2 className="mt-2 font-serif-luxe text-4xl font-bold leading-none text-[#E8C96A] [overflow-wrap:anywhere] sm:text-5xl">{f.name}</h2>
+                <p className="mt-2 text-base font-bold uppercase tracking-[.15em] text-white/80 [overflow-wrap:anywhere]">Inspiré de {f.brand}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{info.description}</p>
                 <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Notes principales</p><div className="mt-2 flex flex-wrap gap-2">{info.notes.map(n=><span key={n} className="rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-white">{n}</span>)}</div></div>
                 <div className="mt-4 rounded-2xl border border-[#3A2F1B] bg-black p-4"><p className="text-sm font-bold uppercase tracking-wider text-[#E8C96A]">Pyramide olfactive</p><ul className="mt-2 space-y-1.5 text-sm"><li><strong className="text-white">Tête :</strong> <span className="text-[var(--muted)]">{info.tete}</span></li><li><strong className="text-white">Cœur :</strong> <span className="text-[var(--muted)]">{info.coeur}</span></li><li><strong className="text-white">Fond :</strong> <span className="text-[var(--muted)]">{info.fond}</span></li></ul></div>
