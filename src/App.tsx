@@ -31,6 +31,7 @@ import luxeHomme50Image from './assets/2d29d5607d8963c3-img-u7534935108853254778
 import { CLASSIC_FEMME, CLASSIC_HOMME, CLASSIC_MIXTE, LUXE_30_70, LUXE_50, ALTERNATE_REFS, buildProducts, PRODUCTS, groupProducts, ALL_FAMILIES, CASE_PRODUCTS, RECHARGE_PRODUCT, RECHARGE_LUXE_PRODUCTS, isRechargeLuxe, rechargeLuxeLabel, FREE_SHIPPING_THRESHOLD, HANDOVER_CITIES, DELIVERY_PRICES, PRODUCTS_BY_ID } from './catalog';
 import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe50, DeliveryMethod } from './catalog';
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
+import luxuryMixteBlancNoir50Image from './assets/luxury-mixte-blanc-noir-50ml.jpg';
 import luxeHomme70Image from './assets/7fd4f1c965a02d6f-img-u7534935108853254778-4.jpg';
 
 const CLASSIC_FEMME_IMAGES: Record<number, string> = {
@@ -62,6 +63,12 @@ const LUXE_FEMME_IMAGES: Record<number, string> = {
 const LUXURY_FEMME_IMAGES: Record<number, string> = {
   15: luxeMixte15Image,
   50: luxuryFemmeBlanc50Image,
+};
+
+// Luxury Mixte : photo des deux flacons Olfazeta Luxury (blanc et noir), car le flacon dépend du parfum.
+const LUXURY_MIXTE_IMAGES: Record<number, string> = {
+  15: luxeMixte15Image,
+  50: luxuryMixteBlancNoir50Image,
 };
 
 const LUXE_HOMME_IMAGES: Record<number, string> = {
@@ -236,10 +243,10 @@ function BottleVisual({ f, refNumber, size }: { f: Family; refNumber: string; si
       : f.tier === 'Luxe' && f.gender === 'Femme' ? CLASSIC_FEMME_IMAGES[size]
       : f.tier === 'Luxe' && f.gender === 'Homme' ? CLASSIC_HOMME_IMAGES[size]
       : f.tier === 'Luxe' && f.gender === 'Mixte' ? CLASSIC_MIXTE_IMAGES[size]
-      // Gamme Luxury : Femme = flacon blanc Olfazeta Luxury, Homme = noir, Mixte = blanc.
+      // Gamme Luxury : Femme = flacon blanc Olfazeta Luxury, Homme = noir, Mixte = photo blanc + noir.
       : f.tier === 'Luxury' && f.gender === 'Femme' ? LUXURY_FEMME_IMAGES[size]
       : f.tier === 'Luxury' && f.gender === 'Homme' ? LUXE_HOMME_IMAGES[size]
-      : f.tier === 'Luxury' && f.gender === 'Mixte' ? LUXE_MIXTE_IMAGES[size] : undefined)
+      : f.tier === 'Luxury' && f.gender === 'Mixte' ? LUXURY_MIXTE_IMAGES[size] : undefined)
     : undefined;
   if (photo) {
     return (
