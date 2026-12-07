@@ -537,7 +537,8 @@ export default function App(){
             <div className="mt-1 flex min-h-[18px] items-center justify-center">{ALTERNATE_REFS[f.ref] ? <p className="text-xs font-semibold text-white/60">Aussi réf. {ALTERNATE_REFS[f.ref]}</p> : <span aria-hidden="true" />}</div>
             <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5">{getBadges(f).length>0 ? getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>) : <span aria-hidden="true" />}</div>
           </div>
-          <p className="mt-2 text-sm font-semibold leading-snug text-white [overflow-wrap:anywhere] sm:text-base">Inspiré de {f.name}</p>
+          <p className="mt-2 text-sm font-bold uppercase tracking-[.15em] text-white/80 sm:text-base">Inspiré de</p>
+          <p className="mt-0.5 font-serif-luxe text-2xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-3xl">{f.name}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label={`Choisir le format pour ${f.name}`}>
             {cardVariants.map(v=>(
               <button key={v.id} type="button" onClick={(e)=>{ e.stopPropagation(); setSelectedSize(prev=>({...prev,[f.key]:v.size})); }} aria-pressed={p.size===v.size} className={`flex min-h-[44px] min-w-[52px] items-center justify-center rounded-lg border px-2 text-sm font-extrabold sm:min-w-[56px] ${p.size===v.size?'border-[#D4AF37] bg-black text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-black text-white hover:bg-[#221C0F]'}`}>
@@ -780,8 +781,9 @@ export default function App(){
               <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]/60"><BottleVisual f={f} refNumber={refNum} size={chosen.size} /><div className="bg-black px-4 py-3 text-center"><p className="text-sm text-[var(--muted)]">Produit original CHOGAN / OLFAZETA</p></div></div>
               <div className="min-w-0">
                 {getBadges(f).length>0 && <div className="flex flex-wrap gap-1.5">{getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>)}</div>}
-                <p className="mt-2 text-sm font-extrabold uppercase tracking-[.12em] text-[#E8C96A] [overflow-wrap:anywhere]">{f.brand}</p>
-                <h2 className="font-serif-luxe text-4xl font-semibold leading-none text-white [overflow-wrap:anywhere]">{f.name}</h2>
+                <p className="mt-2 text-base font-bold uppercase tracking-[.15em] text-white/80">Inspiré de</p>
+                <h2 className="mt-1 font-serif-luxe text-4xl font-bold leading-none text-[#E8C96A] [overflow-wrap:anywhere] sm:text-5xl">{f.name}</h2>
+                <p className="mt-2 text-sm font-extrabold uppercase tracking-[.12em] text-white [overflow-wrap:anywhere]">{f.brand}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{info.description}</p>
                 <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Notes principales</p><div className="mt-2 flex flex-wrap gap-2">{info.notes.map(n=><span key={n} className="rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-white">{n}</span>)}</div></div>
                 <div className="mt-4 rounded-2xl border border-[#3A2F1B] bg-black p-4"><p className="text-sm font-bold uppercase tracking-wider text-[#E8C96A]">Pyramide olfactive</p><ul className="mt-2 space-y-1.5 text-sm"><li><strong className="text-white">Tête :</strong> <span className="text-[var(--muted)]">{info.tete}</span></li><li><strong className="text-white">Cœur :</strong> <span className="text-[var(--muted)]">{info.coeur}</span></li><li><strong className="text-white">Fond :</strong> <span className="text-[var(--muted)]">{info.fond}</span></li></ul></div>
