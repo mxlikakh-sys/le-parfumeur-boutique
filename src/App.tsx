@@ -780,7 +780,7 @@ export default function App(){
 
       {/* LEGAL */}
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-        <div className="max-w-4xl rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5 sm:p-6"><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">TRANSPARENCE</p><h2 className="mt-2 font-serif-luxe text-3xl font-semibold text-white sm:text-4xl">Des parfums inspirés, jamais des copies.</h2><p className="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">Tous les produits ont été créés à partir de parfums connus, en s’en inspirant. Toute référence aux marques ou noms est utilisée uniquement de façon descriptive. Les marques appartiennent à leurs propriétaires. Produit original CHOGAN / OLFAZETA. Les parfums ouverts ne sont ni repris, ni échangés.</p></div>
+        <div className="max-w-4xl rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5 sm:p-6"><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">TRANSPARENCE</p><h2 className="mt-2 font-serif-luxe text-3xl font-semibold text-white sm:text-4xl">Des parfums inspirés des grandes maisons.</h2><p className="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">Tous les produits ont été créés à partir de parfums connus, en s’en inspirant. Toute référence aux marques ou noms est utilisée uniquement de façon descriptive. Les marques appartiennent à leurs propriétaires. Produit original CHOGAN / OLFAZETA. Les parfums ouverts ne sont ni repris, ni échangés.</p></div>
       </section>
 
       {/* FOOTER */}
