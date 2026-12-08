@@ -33,4 +33,4 @@ Bancontact / Apple Pay / Google Pay : à activer dans Stripe → Paramètres →
 - Produits et prix : `src/catalog.ts` (la boutique ET Stripe utilisent ces prix)
 - Textes et mise en page : `src/App.tsx`
 - Couleurs et polices : `src/index.css`
-- Photos : `src/assets/`
+- Photos : `src/assets/` (fond de l'accueil : `hero-coffret-olfazeta.jpg`)
