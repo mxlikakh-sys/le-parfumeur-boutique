@@ -33,6 +33,7 @@ import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe5
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
 import luxuryMixteBlanc50Image from './assets/luxury-mixte-blanc-50ml.jpg';
 import luxuryMixteNoir50Image from './assets/luxury-mixte-noir-50ml.jpg';
+import heroCoffretImage from './assets/hero-coffret-olfazeta.jpg';
 import luxeHomme70Image from './assets/7fd4f1c965a02d6f-img-u7534935108853254778-4.jpg';
 
 const CLASSIC_FEMME_IMAGES: Record<number, string> = {
@@ -614,8 +615,11 @@ export default function App(){
 
       {/* HERO */}
       <section id="top" className="hero-pattern relative overflow-hidden border-b border-[#3A2F1B] bg-black">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+        {/* Photo de fond de l'accueil (coffret Olfazeta) + voile sombre pour garder le texte lisible */}
+        <img src={heroCoffretImage} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_45%]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/55 to-black/85 sm:bg-gradient-to-r sm:from-black/95 sm:via-black/70 sm:to-black/30" />
+        <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-[#E8C96A]"><Sparkles size={13}/> PARFUMS INSPIRÉS · ORIGINAUX CHOGAN / OLFAZETA</span>
             <h1 className="gold-text mt-5 font-serif-luxe text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[.92]">Le ParfumeuR</h1>
