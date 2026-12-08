@@ -28,7 +28,7 @@ import luxeMixte70Image from './assets/9bbb59e9226a1f15-img-u7534936333030673594
 import luxeHomme15Image from './assets/da3674400b6c96c8-img-u7534935108853254778-2.jpg';
 import luxeHomme30Image from './assets/4e9b115d57903c4c-img-u7534935108853254778-3.jpg';
 import luxeHomme50Image from './assets/2d29d5607d8963c3-img-u7534935108853254778-1.jpg';
-import { CLASSIC_FEMME, CLASSIC_HOMME, CLASSIC_MIXTE, LUXE_30_70, LUXE_50, ALTERNATE_REFS, buildProducts, PRODUCTS, groupProducts, ALL_FAMILIES, CASE_PRODUCTS, RECHARGE_PRODUCT, RECHARGE_LUXE_PRODUCTS, isRechargeLuxe, rechargeLuxeLabel, FREE_SHIPPING_THRESHOLD, HANDOVER_CITIES, DELIVERY_PRICES, PRODUCTS_BY_ID } from './catalog';
+import { CLASSIC_FEMME, CLASSIC_HOMME, CLASSIC_MIXTE, LUXE_30_70, LUXE_50, ALTERNATE_REFS, buildProducts, PRODUCTS, groupProducts, ALL_FAMILIES, CASE_PRODUCTS, RECHARGE_PRODUCT, RECHARGE_LUXE_PRODUCTS, RECHARGE_CLASSIQUE_PRODUCTS, isRechargeLuxe, rechargeLuxeLabel, FREE_SHIPPING_THRESHOLD, HANDOVER_CITIES, DELIVERY_PRICES, PRODUCTS_BY_ID } from './catalog';
 import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe50, DeliveryMethod } from './catalog';
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
 import luxuryMixteBlanc50Image from './assets/luxury-mixte-blanc-50ml.jpg';
@@ -110,7 +110,8 @@ const CASE_IMAGES: Record<string, string> = {
 
 
 const RECHARGE_LUXE_IMAGES: Record<Gender,string> = { Femme: rechargeLuxeImage, Homme: rechargeLuxeImage, Mixte: rechargeLuxeImage };
-const RECHARGE_LUXE_GROUPS = ['Femme Luxe','Homme Luxe','Femme Luxury','Homme Luxury','Mixte Luxury'];
+const RECHARGE_LUXE_GROUPS = ['Femme Classique','Homme Classique','Mixte Classique','Femme Luxe','Homme Luxe','Femme Luxury','Homme Luxury','Mixte Luxury'];
+const ALL_RECHARGES = [...RECHARGE_CLASSIQUE_PRODUCTS, ...RECHARGE_LUXE_PRODUCTS];
 
 
 
@@ -144,7 +145,7 @@ function PaymentBadges(){
     <div>
       <div className="flex flex-wrap items-center gap-1.5" aria-label="Paiement : Carte par Stripe">
         <span className="text-sm font-bold tracking-wide text-[#B9B2A0]">Paiement :</span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/50 bg-black px-2 py-1 text-xs font-bold text-white"><CreditCard size={12}/> Carte par Stripe</span>
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/50 bg-[#26201A] px-2 py-1 text-xs font-bold text-white"><CreditCard size={12}/> Carte par Stripe</span>
       </div>
       <p className="mt-1.5 text-xs text-[#8A7F62]">Stripe Checkout — le montant affiché est le total du panier.</p>
     </div>
@@ -156,7 +157,7 @@ function PaymentOptions({ value, onChange, idPrefix }: { value: PaymentMethod; o
       <legend className="mb-2 text-sm font-bold text-white">Moyen de paiement</legend>
       <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Choisir un moyen de paiement">
         {PAYMENT_METHODS.map(m => (
-          <label key={m.id} className={`flex items-start gap-2.5 rounded-xl border px-3 py-3 text-sm font-bold ${value === m.id ? 'cursor-pointer border-[#D4AF37] bg-black text-[#E8C96A]' : 'cursor-pointer border-[#3A2F1B] text-white'}`}>
+          <label key={m.id} className={`flex items-start gap-2.5 rounded-xl border px-3 py-3 text-sm font-bold ${value === m.id ? 'cursor-pointer border-[#D4AF37] bg-[#26201A] text-[#E8C96A]' : 'cursor-pointer border-[#5C4B2E] text-white'}`}>
             <input type="radio" name={`paiement-${idPrefix}`} checked={value === m.id} onChange={() => onChange(m.id)} className="mt-0.5 shrink-0" />
             <span className="min-w-0">
               <span className="flex items-center gap-1.5 [overflow-wrap:anywhere]"><CreditCard size={16}/>{m.label}</span>
@@ -233,11 +234,11 @@ const FAQS = [
 
 function LogoMark({size=44}:{size?:number}){
   return (
-    <span aria-hidden="true" className="relative grid shrink-0 place-items-center rounded-full border border-[#D4AF37] bg-black" style={{width:size,height:size,boxShadow:'0 0 0 3px #000, 0 0 0 4px rgba(212,175,55,.55), 0 0 22px rgba(212,175,55,.28)'}}>
+    <span aria-hidden="true" className="relative grid shrink-0 place-items-center rounded-full border border-[#D4AF37] bg-[#26201A]" style={{width:size,height:size,boxShadow:'0 0 0 3px #000, 0 0 0 4px rgba(212,175,55,.55), 0 0 22px rgba(212,175,55,.28)'}}>
       <span className="relative flex flex-col items-center leading-none">
         <span className="block h-[3px] w-[14px] rounded-sm bg-[#D4AF37]" />
         <span className="mt-[1px] block h-[4px] w-[6px] bg-[#D4AF37]" />
-        <span className="mt-[1px] grid h-[16px] w-[18px] place-items-center rounded-[3px] border-[2px] border-[#D4AF37] bg-black"><span className="text-[7px] font-extrabold tracking-tighter text-[#D4AF37]">O</span></span>
+        <span className="mt-[1px] grid h-[16px] w-[18px] place-items-center rounded-[3px] border-[2px] border-[#D4AF37] bg-[#26201A]"><span className="text-[7px] font-extrabold tracking-tighter text-[#D4AF37]">O</span></span>
       </span>
     </span>
   );
@@ -265,7 +266,7 @@ function BottleVisual({ f, refNumber, size }: { f: Family; refNumber: string; si
     : undefined;
   if (photo) {
     return (
-      <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-black [aspect-ratio:4/5]">
+      <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-[#26201A] [aspect-ratio:4/5]">
         <img src={photo} loading="lazy" decoding="async" alt={`${f.name} — ${size} ml`} className="h-full w-full object-cover [object-position:center_40%]" />
       </div>
     );
@@ -365,15 +366,14 @@ export default function App(){
   },[query]);
   const filteredRechargeLuxe = useMemo(()=>{
     const q = query.trim().toLowerCase();
-    if(!q) return RECHARGE_LUXE_PRODUCTS;
-    return RECHARGE_LUXE_PRODUCTS.filter(p=>`recharge luxe ${p.ref} ${p.name} ${p.brand} ${p.group ?? ''}`.toLowerCase().includes(q));
+    if(!q) return ALL_RECHARGES;
+    return ALL_RECHARGES.filter(p=>`recharge ${p.tier} ${p.ref} ${p.name} ${p.brand} ${p.group ?? ''}`.toLowerCase().includes(q));
   },[query]);
   const rechargeVisible = useMemo(()=>{
     const q = query.trim().toLowerCase();
-    if(!q) return true;
-    return `${RECHARGE_PRODUCT.ref} ${RECHARGE_PRODUCT.name} ${RECHARGE_PRODUCT.brand} recharge classique`.toLowerCase().includes(q);
+    return false; // remplacée par une recharge Classique par parfum (voir RECHARGE_CLASSIQUE_PRODUCTS)
   },[query]);
-  const displayCount = category==='Étuis' ? filteredCases.length + (rechargeVisible ? 1 : 0) + filteredRechargeLuxe.length : category==='Tous' ? filtered.length + filteredRechargeLuxe.length : filtered.length;
+  const displayCount = category==='Étuis' ? filteredCases.length + (rechargeVisible ? 1 : 0) + filteredRechargeLuxe.length : filtered.length;
 
 
 
@@ -459,14 +459,14 @@ export default function App(){
   function renderRechargeCard(){
     const p = RECHARGE_PRODUCT;
     return (
-      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-black shadow-[0_10px_30px_rgba(0,0,0,.55)]">
-        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-black [aspect-ratio:4/5]">
+      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-[#26201A] shadow-[0_10px_30px_rgba(0,0,0,.55)]">
+        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-[#26201A] [aspect-ratio:4/5]">
           <img src={rechargeImage} loading="lazy" decoding="async" alt={p.name} className="h-full w-full object-cover [object-position:center_40%]" />
         </div>
         <div className="flex flex-1 flex-col px-3 pb-4 pt-3 text-center sm:px-4 sm:pb-5 sm:pt-4">
           <div className="flex min-h-[76px] flex-col items-center">
             <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2">
-              <span className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">RECHARGE 15 ML</span>
+              <span className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">RECHARGE 15 ML</span>
             </div>
             <div className="mt-1 flex min-h-[18px] items-center justify-center" aria-hidden="true" />
             <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5" aria-hidden="true" />
@@ -484,14 +484,15 @@ export default function App(){
 
   function renderRechargeLuxeCard(p:Product){
     return (
-      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-black shadow-[0_10px_30px_rgba(0,0,0,.55)]">
-        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-black [aspect-ratio:4/5]">
-          <img src={RECHARGE_LUXE_IMAGES[p.gender]} loading="lazy" decoding="async" alt={`Recharge Luxe - ${p.name} — 15 ml`} className="h-full w-full object-cover [object-position:center_40%]" />
+      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-[#26201A] shadow-[0_10px_30px_rgba(0,0,0,.55)]">
+        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-[#26201A] [aspect-ratio:4/5]">
+          <img src={p.tier==='Recharge Classique' ? (p.gender==='Femme' ? CLASSIC_FEMME_IMAGES[15] : p.gender==='Homme' ? CLASSIC_HOMME_IMAGES[15] : CLASSIC_MIXTE_IMAGES[15]) : RECHARGE_LUXE_IMAGES[p.gender]} loading="lazy" decoding="async" alt={`${rechargeLuxeLabel(p)} — 15 ml`} className="h-full w-full object-cover [object-position:center_40%]" />
         </div>
         <div className="flex flex-1 flex-col px-3 pb-4 pt-3 text-center sm:px-4 sm:pb-5 sm:pt-4">
-          <p className="text-sm font-semibold leading-snug text-white [overflow-wrap:anywhere] sm:text-base">{p.name}</p>
-          <p className="mt-1 text-sm font-bold uppercase tracking-[.12em] text-[#E8C96A] [overflow-wrap:anywhere]">{p.brand}</p>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Recharge Luxe · 15 ml</p>
+          <p className="text-sm font-bold uppercase tracking-[.12em] text-white/85">Inspiré de</p>
+          <p className="mt-0.5 font-serif-luxe text-xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-2xl">{p.name}</p>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--muted)] [overflow-wrap:anywhere]">{p.brand}</p>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{p.tier==='Recharge Classique' ? 'Recharge Classique' : 'Recharge Luxe'} · 15 ml</p>
           <div className="mt-auto pt-3">
             <p className="text-[30px] font-extrabold leading-none text-[#E8C96A] sm:text-[36px]">{fmt(p.price)}</p>
             <button type="button" onClick={()=>add(p)} className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full gold-btn px-3 py-3 text-sm font-extrabold sm:py-3.5"><Plus size={16}/> Ajouter</button>
@@ -501,13 +502,13 @@ export default function App(){
     );
   }
   function renderRechargeLuxeSection(){
-    if(category!=='Étuis' && category!=='Tous') return null;
+    if(category!=='Étuis') return null;
     if(filteredRechargeLuxe.length===0) return null;
     return (
-      <section aria-label="Recharges Luxe & Luxury - 15 ml - 17,90€" className="mt-10">
-        <div className="rounded-[24px] border border-[#D4AF37]/70 bg-black px-4 py-4 text-center sm:px-6 sm:py-5">
-          <h2 className="font-serif-luxe text-2xl font-semibold leading-tight text-white sm:text-3xl">Recharges Luxe &amp; Luxury - 15 ml - 17,90€</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">Toutes les recharges Luxe &amp; Luxury sont en 15 ml uniquement, au même prix : 17,90 €. À composer avec un étui au choix.</p>
+      <section aria-label="Recharges 15 ml" className="mt-10">
+        <div className="rounded-[24px] border border-[#D4AF37]/70 bg-[#26201A] px-4 py-4 text-center sm:px-6 sm:py-5">
+          <h2 className="font-serif-luxe text-2xl font-semibold leading-tight text-white sm:text-3xl">Tous nos parfums en 15 ml</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">Les 15 ml se commandent ici, en recharge à glisser dans un étui : Classiques 11,90 €, Luxe &amp; Luxury 17,90 €.</p>
         </div>
         {RECHARGE_LUXE_GROUPS.map(group=>{
           const items = filteredRechargeLuxe.filter(p=>p.group===group);
@@ -527,14 +528,14 @@ export default function App(){
 
   function renderCaseCard(p:Product){
     return (
-      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-black shadow-[0_10px_30px_rgba(0,0,0,.55)]">
-        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-black [aspect-ratio:4/5]">
+      <article key={p.id} className="flex h-full flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-[#26201A] shadow-[0_10px_30px_rgba(0,0,0,.55)]">
+        <div className="relative w-full overflow-hidden rounded-t-[20px] border-b border-[#D4AF37]/40 bg-[#26201A] [aspect-ratio:4/5]">
           <img src={CASE_IMAGES[p.id]} loading="lazy" decoding="async" alt={p.name} className="h-full w-full object-cover [object-position:center_40%]" />
         </div>
         <div className="flex flex-1 flex-col px-3 pb-4 pt-3 text-center sm:px-4 sm:pb-5 sm:pt-4">
           <div className="flex min-h-[76px] flex-col items-center">
             <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2">
-              <span className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">ÉTUIS</span>
+              <span className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">ÉTUIS</span>
             </div>
             <div className="mt-1 flex min-h-[18px] items-center justify-center" aria-hidden="true" />
             <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5" aria-hidden="true" />
@@ -554,25 +555,26 @@ export default function App(){
     const p = effectiveVariant(f);
     const refNumber = f.ref.replace(/[WMU]/g,'');
     const badge = f.tier==='Luxe' ? `Luxe - ${f.gender}` : f.tier==='Luxury' ? `Luxury - ${f.gender}` : f.gender;
-    const cardVariants = (f.variants.filter(v=>[15,30,50,70].includes(v.size)).length ? f.variants.filter(v=>[15,30,50,70].includes(v.size)) : f.variants);
+    const cardVariants = (f.variants.filter(v=>[30,50,70].includes(v.size)).length ? f.variants.filter(v=>[30,50,70].includes(v.size)) : f.variants);
     const open = ()=>openDetail(f);
     return (
-      <article key={f.key} onClick={open} onKeyDown={(e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } }} tabIndex={0} role="button" aria-label={`Ouvrir la fiche de ${f.name}`} className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-black shadow-[0_10px_30px_rgba(0,0,0,.55)] transition-shadow hover:border-[#E8C96A] hover:shadow-[0_18px_40px_rgba(212,175,55,.18)]">
+      <article key={f.key} onClick={open} onKeyDown={(e)=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } }} tabIndex={0} role="button" aria-label={`Ouvrir la fiche de ${f.name}`} className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#D4AF37]/70 bg-[#26201A] shadow-[0_10px_30px_rgba(0,0,0,.55)] transition-shadow hover:border-[#E8C96A] hover:shadow-[0_18px_40px_rgba(212,175,55,.18)]">
         <BottleVisual f={f} refNumber={refNumber} size={p.size} />
         <div className="flex flex-1 flex-col px-3 pb-4 pt-3 text-center sm:px-4 sm:pb-5 sm:pt-4">
           <div className="flex min-h-[76px] flex-col items-center">
             <div className="flex min-h-[28px] flex-wrap items-center justify-center gap-2">
-              <span className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{badge.toUpperCase()}</span>
+              <span className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{badge.toUpperCase()}</span>
               <span className="font-serif-luxe text-lg font-semibold tracking-wide text-white">N° {refNumber}</span>
             </div>
             <div className="mt-1 flex min-h-[18px] items-center justify-center">{ALTERNATE_REFS[f.ref] ? <p className="text-xs font-semibold text-white/60">Aussi réf. {ALTERNATE_REFS[f.ref]}</p> : <span aria-hidden="true" />}</div>
-            <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5">{getBadges(f).length>0 ? getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>) : <span aria-hidden="true" />}</div>
+            <div className="mt-2 flex min-h-[28px] flex-wrap items-center justify-center gap-1.5">{getBadges(f).length>0 ? getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-2 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>) : <span aria-hidden="true" />}</div>
           </div>
-          <p className="mt-2 font-serif-luxe text-2xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-3xl">{f.name}</p>
-          <p className="mt-1 text-sm font-bold uppercase tracking-[.12em] text-white/85 [overflow-wrap:anywhere] sm:text-base">Inspiré de {f.brand}</p>
+          <p className="mt-2 text-sm font-bold uppercase tracking-[.12em] text-white/85 sm:text-base">Inspiré de</p>
+          <p className="mt-0.5 font-serif-luxe text-2xl font-bold leading-tight text-[#E8C96A] [overflow-wrap:anywhere] sm:text-3xl">{f.name}</p>
+          <p className="mt-1 text-xs font-semibold uppercase tracking-[.12em] text-[var(--muted)] [overflow-wrap:anywhere] sm:text-sm">{f.brand}</p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label={`Choisir le format pour ${f.name}`}>
             {cardVariants.map(v=>(
-              <button key={v.id} type="button" onClick={(e)=>{ e.stopPropagation(); setSelectedSize(prev=>({...prev,[f.key]:v.size})); }} aria-pressed={p.size===v.size} className={`flex min-h-[44px] min-w-[52px] items-center justify-center rounded-lg border px-2 text-sm font-extrabold sm:min-w-[56px] ${p.size===v.size?'border-[#D4AF37] bg-black text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-black text-white hover:bg-[#221C0F]'}`}>
+              <button key={v.id} type="button" onClick={(e)=>{ e.stopPropagation(); setSelectedSize(prev=>({...prev,[f.key]:v.size})); }} aria-pressed={p.size===v.size} className={`flex min-h-[44px] min-w-[52px] items-center justify-center rounded-lg border px-2 text-sm font-extrabold sm:min-w-[56px] ${p.size===v.size?'border-[#D4AF37] bg-[#26201A] text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-[#26201A] text-white hover:bg-[#221C0F]'}`}>
                 {`${v.size} ml`}
               </button>
             ))}
@@ -589,14 +591,14 @@ export default function App(){
   const CATEGORIES: Category[] = ['Tous','Classique Femme','Classique Homme','Classique Mixte','Luxe Femme','Luxe Homme','Luxury Femme','Luxury Homme','Luxury Mixte','Étuis'];
 
   return (
-    <div data-safe-area-inset-root style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)'}} className="min-h-screen overflow-x-clip bg-black text-[var(--ink)]">
+    <div data-safe-area-inset-root style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)'}} className="min-h-screen overflow-x-clip bg-[#26201A] text-[var(--ink)]">
       {/* FINE BANDE NOIRE — LIVRAISON, AFFICHÉE UNE SEULE FOIS EN GRAND */}
-      <div className="border-b border-[#D4AF37]/40 bg-black">
+      <div className="border-b border-[#D4AF37]/40 bg-[#26201A]">
         <p className="mx-auto max-w-7xl px-4 py-2 text-center text-sm font-bold tracking-wide text-[#E8C96A] [overflow-wrap:anywhere] sm:px-6">Livraison offerte dès 100 € · Main propre 2 € · Domicile 4,50 € · Livraison en 8 à 10 jours ouvrables via Chogan</p>
       </div>
 
       {/* HEADER */}
-      <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-40 border-b border-[#3A2F1B] bg-black/95 backdrop-blur">
+      <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-40 border-b border-[#5C4B2E] bg-[#1C1813]/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Le ParfumeuR — retour en haut">
             <LogoMark size={44}/>
@@ -614,14 +616,14 @@ export default function App(){
       </header>
 
       {/* HERO */}
-      <section id="top" className="hero-pattern relative overflow-hidden border-b border-[#3A2F1B] bg-black">
+      <section id="top" className="hero-pattern relative overflow-hidden border-b border-[#5C4B2E] bg-[#26201A]">
         {/* Photo de fond de l'accueil (coffret Olfazeta) + voile sombre pour garder le texte lisible */}
         <img src={heroCoffretImage} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_45%]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/55 to-black/85 sm:bg-gradient-to-r sm:from-black/95 sm:via-black/70 sm:to-black/30" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/50 to-[#1C1813]/90 sm:bg-gradient-to-r sm:from-black/85 sm:via-black/55 sm:to-black/15" />
         <div className="absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-[#E8C96A]"><Sparkles size={13}/> PARFUMS INSPIRÉS · ORIGINAUX CHOGAN / OLFAZETA</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-3 py-1.5 text-sm font-bold text-[#E8C96A]"><Sparkles size={13}/> PARFUMS INSPIRÉS · ORIGINAUX CHOGAN / OLFAZETA</span>
             <h1 className="gold-text mt-5 font-serif-luxe text-[clamp(3rem,8vw,5.4rem)] font-bold leading-[.92]">Le ParfumeuR</h1>
             <p className="mt-4 font-serif-luxe text-[clamp(1.6rem,4vw,2.5rem)] font-semibold leading-tight text-white">Parfumez-vous sans vous ruiner.</p>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#B9B2A0] sm:text-lg">CHOGAN — <strong className="text-white">L’élégance peut être abordable.</strong> Des classiques à partir de <strong className="text-[#E8C96A]">11,90&nbsp;€ en 15 ml</strong> et une sélection luxe. Choisissez votre inspiration, votre format, et commandez en quelques minutes.</p>
@@ -630,7 +632,7 @@ export default function App(){
               <button onClick={()=>goGamme('Luxury')} className="rounded-full border border-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#E8C96A]">Gamme luxury</button>
               <button onClick={()=>goGamme('Luxe')} className="rounded-full border border-[#D4AF37] px-5 py-3.5 text-sm font-bold text-[#E8C96A]">Gamme luxe</button>
             </div>
-            <div className="mt-7 grid max-w-lg grid-cols-3 divide-x divide-[#3A2F1B] border-y border-[#3A2F1B] py-4 text-center">
+            <div className="mt-7 grid max-w-lg grid-cols-3 divide-x divide-[#3A2F1B] border-y border-[#5C4B2E] py-4 text-center">
               <div><p className="font-serif-luxe text-2xl font-semibold text-[#E8C96A] sm:text-3xl">{ALL_FAMILIES.length}</p><p className="mt-1 text-sm uppercase tracking-widest text-[#B9B2A0]">Références</p></div>
               <div><p className="font-serif-luxe text-2xl font-semibold text-[#E8C96A] sm:text-3xl">11,90 €</p><p className="mt-1 text-sm uppercase tracking-widest text-[#B9B2A0]">Classique 15 ml</p></div>
               <div><p className="font-serif-luxe text-2xl font-semibold text-[#E8C96A] sm:text-3xl">23,50 €</p><p className="mt-1 text-sm uppercase tracking-widest text-[#B9B2A0]">Luxe dès</p></div>
@@ -651,11 +653,11 @@ export default function App(){
         <div className="no-scrollbar -mx-4 mt-5 flex flex-nowrap items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           <div className="flex flex-nowrap items-center gap-2" role="group" aria-label="Filtrer par catégorie">
             {CATEGORIES.map(v=>(
-              <button key={v} type="button" onClick={()=>{setCategory(v);setVisible(24);}} aria-pressed={category===v} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#3A2F1B] bg-black text-white'}`}>{v==='Tous'?'Tous':v}</button>
+              <button key={v} type="button" onClick={()=>{setCategory(v);setVisible(24);}} aria-pressed={category===v} className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#5C4B2E] bg-[#26201A] text-white'}`}>{v==='Tous'?'Tous':v}</button>
             ))}
           </div>
-          <button type="button" onClick={()=>setFilterOpen(true)} className="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#D4AF37] bg-black px-4 text-sm font-bold text-[#E8C96A]" aria-label="Ouvrir les filtres et le tri">
-            <SlidersHorizontal size={16}/> Filtrer · Trier {activeFilterCount>0 && <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-black px-1 text-xs font-extrabold text-[#E8C96A] ring-1 ring-[#D4AF37]">{activeFilterCount}</span>}
+          <button type="button" onClick={()=>setFilterOpen(true)} className="flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#D4AF37] bg-[#26201A] px-4 text-sm font-bold text-[#E8C96A]" aria-label="Ouvrir les filtres et le tri">
+            <SlidersHorizontal size={16}/> Filtrer · Trier {activeFilterCount>0 && <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-[#26201A] px-1 text-xs font-extrabold text-[#E8C96A] ring-1 ring-[#D4AF37]">{activeFilterCount}</span>}
           </button>
         </div>
         {activeFilterCount>0 && <button onClick={resetFilters} className="mt-3 text-sm font-bold text-[#E8C96A] underline">Effacer les filtres</button>}
@@ -664,12 +666,12 @@ export default function App(){
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {category==='Étuis' ? (
           <>
-            <div className="rounded-[24px] border border-[#D4AF37]/70 bg-black px-4 py-4 text-center sm:px-6 sm:py-5">
+            <div className="rounded-[24px] border border-[#D4AF37]/70 bg-[#26201A] px-4 py-4 text-center sm:px-6 sm:py-5">
               <h2 className="font-serif-luxe text-2xl font-semibold leading-tight text-white sm:text-3xl">Étuis &amp; Recharge à composer</h2>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">1 recharge 15 ml à partir de 11,90&nbsp;€ + 1 étui au choix parmi 6 modèles</p>
-              <p className="mt-2 text-sm text-[#E8C96A]">Ajoutez un étui, puis votre recharge 15 ml : Classique 11,90&nbsp;€, Luxe 13,90&nbsp;€ / 14,90&nbsp;€ / 17,90&nbsp;€, Luxury 19,90&nbsp;€. Le total se calcule dans le panier.</p>
+              <p className="mt-2 text-sm text-[#E8C96A]">Ajoutez un étui, puis votre parfum en recharge 15 ml : Classiques 11,90&nbsp;€, Luxe &amp; Luxury 17,90&nbsp;€. Le total se calcule dans le panier.</p>
             </div>
-            {filteredCases.length===0 && !rechargeVisible && filteredRechargeLuxe.length===0 ? <div className="mt-6 rounded-3xl border border-dashed border-[#3A2F1B] bg-[#14110C] py-16 text-center"><p className="font-serif-luxe text-3xl">Aucun étui trouvé.</p><p className="mt-2 text-sm text-[var(--muted)]">Essayez un autre nom ou effacez un filtre.</p><button onClick={resetFilters} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Voir toute la boutique</button></div> :
+            {filteredCases.length===0 && !rechargeVisible && filteredRechargeLuxe.length===0 ? <div className="mt-6 rounded-3xl border border-dashed border-[#5C4B2E] bg-[#2E271F] py-16 text-center"><p className="font-serif-luxe text-3xl">Aucun étui trouvé.</p><p className="mt-2 text-sm text-[var(--muted)]">Essayez un autre nom ou effacez un filtre.</p><button onClick={resetFilters} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Voir toute la boutique</button></div> :
             <><div className="mt-6 grid grid-cols-2 items-stretch gap-3 sm:gap-5 lg:grid-cols-3">
               {rechargeVisible && renderRechargeCard()}
               {filteredCases.map(p=>renderCaseCard(p))}
@@ -678,7 +680,7 @@ export default function App(){
           </>
         ) : (
           <>
-            {filtered.length===0 && filteredRechargeLuxe.length===0 ? <div className="rounded-3xl border border-dashed border-[#3A2F1B] bg-[#14110C] py-16 text-center"><p className="font-serif-luxe text-3xl">Aucune inspiration trouvée.</p><p className="mt-2 text-sm text-[var(--muted)]">Essayez un autre nom, une référence ou effacez un filtre.</p><button onClick={resetFilters} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Voir toute la boutique</button></div> :
+            {filtered.length===0 && filteredRechargeLuxe.length===0 ? <div className="rounded-3xl border border-dashed border-[#5C4B2E] bg-[#2E271F] py-16 text-center"><p className="font-serif-luxe text-3xl">Aucune inspiration trouvée.</p><p className="mt-2 text-sm text-[var(--muted)]">Essayez un autre nom, une référence ou effacez un filtre.</p><button onClick={resetFilters} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Voir toute la boutique</button></div> :
             <div className="grid grid-cols-2 items-stretch gap-3 sm:gap-5">
               {filtered.slice(0,visible).map(f=>renderFamilyCard(f))}
             </div>}
@@ -692,19 +694,19 @@ export default function App(){
 
       {/* LUXE / CLASSIC STRIP */}
       <section id="classiques" className="mx-auto grid max-w-7xl gap-4 px-4 pb-8 sm:px-6 md:grid-cols-2">
-        <button onClick={()=>{setCategory('Tous');setSize(70);goShop();}} className="rounded-[24px] border border-[#3A2F1B] bg-[#0F0D08] p-6 text-left text-white sm:p-7"><p className="text-sm font-bold tracking-[.25em] text-[#E8C96A]">LES CLASSIQUES</p><h3 className="mt-2 font-serif-luxe text-3xl sm:text-4xl">Les incontournables, <em className="gold-text">à 35 € en 70 ml.</em></h3><p className="mt-3 text-sm text-white/65">Et 11,90 € en 15 ml, 18 € en 30 ml, 35 € en 70 ml. La même élégance, le format qui vous ressemble.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#E8C96A]">Découvrir les classiques <ArrowRight size={16}/></span></button>
-        <button id="luxe" onClick={()=>{setCategory('Luxe');setSize('Tous');goShop();}} className="gold-btn rounded-[24px] p-6 text-left sm:p-7"><p className="text-sm font-bold tracking-[.25em] text-black/70">LA SÉLECTION LUXE</p><h3 className="mt-2 font-serif-luxe text-3xl text-black sm:text-4xl">Des maisons d’exception, <em>de 23,50 € à 65 €.</em></h3><p className="mt-3 text-sm text-black/70">Creed, Tom Ford, Louis Vuitton, Xerjoff… en 15 ml, 30 ml, 50 ml ou 70 ml selon la référence.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-black">Découvrir le luxe <ArrowRight size={16}/></span></button>
+        <button onClick={()=>{setCategory('Tous');setSize(70);goShop();}} className="rounded-[24px] border border-[#5C4B2E] bg-[#221D17] p-6 text-left text-white sm:p-7"><p className="text-sm font-bold tracking-[.25em] text-[#E8C96A]">LES CLASSIQUES</p><h3 className="mt-2 font-serif-luxe text-3xl sm:text-4xl">Les incontournables, <em className="gold-text">à 35 € en 70 ml.</em></h3><p className="mt-3 text-sm text-white/65">18 € en 30 ml, 35 € en 70 ml, et 11,90 € en recharge 15 ml dans les Étuis. La même élégance, le format qui vous ressemble.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#E8C96A]">Découvrir les classiques <ArrowRight size={16}/></span></button>
+        <button id="luxe" onClick={()=>{setCategory('Luxe');setSize('Tous');goShop();}} className="gold-btn rounded-[24px] p-6 text-left sm:p-7"><p className="text-sm font-bold tracking-[.25em] text-black/70">LA SÉLECTION LUXE</p><h3 className="mt-2 font-serif-luxe text-3xl text-black sm:text-4xl">Des maisons d’exception, <em>de 23,50 € à 65 €.</em></h3><p className="mt-3 text-sm text-black/70">Creed, Tom Ford, Louis Vuitton, Xerjoff… en 30 ml, 50 ml ou 70 ml selon la référence, et en recharge 15 ml dans les Étuis.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-black">Découvrir le luxe <ArrowRight size={16}/></span></button>
       </section>
 
       {/* HOW TO */}
-      <section id="commander" className="border-y border-[#3A2F1B] bg-[#0F0D08]">
+      <section id="commander" className="border-y border-[#5C4B2E] bg-[#221D17]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">SIMPLE &amp; RAPIDE</p><h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Comment commander ?</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {[{n:'01',t:'Choisissez',d:'Explorez la boutique, filtrez par Classique (Femme, Homme ou Mixte), Luxe (Femme ou Homme) ou Luxury (Femme, Homme ou Mixte), puis choisissez votre format — 15, 30, 50 ou 70 ml selon la référence — le prix s’adapte automatiquement.'},{n:'02',t:'Ajoutez au panier',d:'Ajustez les quantités. Choisissez la livraison en main propre à 2 € ou à domicile à 4,50 €, et le total se recalcule instantanément.'},{n:'03',t:'Validez votre commande',d:'Indiquez vos coordonnées, choisissez votre moyen de paiement, puis validez. Vous recevez un numéro de commande.'}].map(s=><div key={s.n} className="rounded-[22px] border border-[#3A2F1B] bg-black p-5"><span className="font-serif-luxe text-5xl text-[#D4AF37]">{s.n}</span><h3 className="mt-3 font-serif-luxe text-2xl font-semibold text-white">{s.t}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{s.d}</p></div>)}
+            {[{n:'01',t:'Choisissez',d:'Explorez la boutique, filtrez par Classique (Femme, Homme ou Mixte), Luxe (Femme ou Homme) ou Luxury (Femme, Homme ou Mixte), puis choisissez votre format — 15, 30, 50 ou 70 ml selon la référence — le prix s’adapte automatiquement.'},{n:'02',t:'Ajoutez au panier',d:'Ajustez les quantités. Choisissez la livraison en main propre à 2 € ou à domicile à 4,50 €, et le total se recalcule instantanément.'},{n:'03',t:'Validez votre commande',d:'Indiquez vos coordonnées, choisissez votre moyen de paiement, puis validez. Vous recevez un numéro de commande.'}].map(s=><div key={s.n} className="rounded-[22px] border border-[#5C4B2E] bg-[#26201A] p-5"><span className="font-serif-luxe text-5xl text-[#D4AF37]">{s.n}</span><h3 className="mt-3 font-serif-luxe text-2xl font-semibold text-white">{s.t}</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{s.d}</p></div>)}
           </div>
-          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#3A2F1B] bg-black px-4 py-3.5 text-sm"><ShieldCheck className="text-[#E8C96A]" size={20}/><span><strong>Paiement par Stripe, avant la livraison :</strong> Carte, Apple Pay, Bancontact ou Google Pay. Le montant du panier est envoyé automatiquement à Stripe Checkout.</span></div>
-          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[#D4AF37]/60 bg-black px-4 py-3.5 text-sm"><Clock className="shrink-0 text-[#E8C96A]" size={20}/><span><strong>Livraison en 8 à 10 jours ouvrables via Chogan.</strong></span></div>
+          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#5C4B2E] bg-[#26201A] px-4 py-3.5 text-sm"><ShieldCheck className="text-[#E8C96A]" size={20}/><span><strong>Paiement par Stripe, avant la livraison :</strong> Carte, Apple Pay, Bancontact ou Google Pay. Le montant du panier est envoyé automatiquement à Stripe Checkout.</span></div>
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-[#D4AF37]/60 bg-[#26201A] px-4 py-3.5 text-sm"><Clock className="shrink-0 text-[#E8C96A]" size={20}/><span><strong>Livraison en 8 à 10 jours ouvrables via Chogan.</strong></span></div>
         </div>
       </section>
 
@@ -713,10 +715,10 @@ export default function App(){
         <p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">AIDE · PAIEMENT &amp; LIVRAISON</p>
         <h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Paiement &amp; livraison, simplement.</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-1">
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><CreditCard size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Carte par Stripe</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Carte, Apple Pay, Bancontact, Google Pay</p><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Stripe Checkout dynamique : le montant affiché sur la page de paiement est le total du panier — sous-total + livraison — sans créer un nouveau lien à chaque fois.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><CreditCard size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Carte par Stripe</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Carte, Apple Pay, Bancontact, Google Pay</p><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Stripe Checkout dynamique : le montant affiché sur la page de paiement est le total du panier — sous-total + livraison — sans créer un nouveau lien à chaque fois.</p></div>
         </div>
         <div className="mt-4">
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Livraison</h3><ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--muted)]"><li>Main propre <strong className="text-white">2 €</strong> : Houilles, Montesson, Sartrouville, Carrières-sur-Seine, Bezons, Maisons-Laffitte.</li><li>Domicile <strong className="text-white">4,50 €</strong>, gratuit dès <strong className="text-white">100 €</strong>.</li></ul><p className="mt-3 text-sm text-[var(--muted)]">Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Livraison</h3><ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-[var(--muted)]"><li>Main propre <strong className="text-white">2 €</strong> : Houilles, Montesson, Sartrouville, Carrières-sur-Seine, Bezons, Maisons-Laffitte.</li><li>Domicile <strong className="text-white">4,50 €</strong>, gratuit dès <strong className="text-white">100 €</strong>.</li></ul><p className="mt-3 text-sm text-[var(--muted)]">Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
         </div>
       </section>
 
@@ -725,24 +727,24 @@ export default function App(){
         <p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">POURQUOI LE PARFUMEUR ?</p>
         <h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Le luxe, sans vous ruiner.</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Sparkles size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Parfums inspirés des plus grandes maisons</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Des inspirations fidèles aux grandes maisons, en produit original CHOGAN / OLFAZETA. Ni copies, ni contrefaçons.</p></div>
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Petits prix sans vous ruiner</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Classiques dès 11,90 € en 15 ml, 18 € en 30 ml, 35 € en 70 ml. Le format qui vous ressemble, au prix juste.</p></div>
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Livraison rapide Houilles et alentours + envoi partout</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Main propre à 2 € à Houilles, Montesson, Sartrouville, Carrières-sur-Seine, Bezons et Maisons-Laffitte. Domicile à 4,50 € partout ailleurs. Offerte dès 100 €. Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Sparkles size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Parfums inspirés des plus grandes maisons</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Des inspirations fidèles aux grandes maisons, en produit original CHOGAN / OLFAZETA. Ni copies, ni contrefaçons.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Petits prix sans vous ruiner</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Classiques dès 11,90 € en recharge 15 ml, 18 € en 30 ml, 35 € en 70 ml. Le format qui vous ressemble, au prix juste.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Truck size={20}/></span><h3 className="mt-4 font-serif-luxe text-2xl font-semibold text-white">Livraison rapide Houilles et alentours + envoi partout</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Main propre à 2 € à Houilles, Montesson, Sartrouville, Carrières-sur-Seine, Bezons et Maisons-Laffitte. Domicile à 4,50 € partout ailleurs. Offerte dès 100 €. Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
         </div>
       </section>
 
       {/* AVIS CLIENTS */}
-      <section id="avis" className="border-y border-[#3A2F1B] bg-[#0F0D08]">
+      <section id="avis" className="border-y border-[#5C4B2E] bg-[#221D17]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
           <p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">ILS NOUS FONT CONFIANCE</p><h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Ils ont trouvé leur signature.</h2>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {REVIEWS.map(r=>(
-              <figure key={r.name+r.city} className="flex flex-col rounded-[22px] border border-[#3A2F1B] bg-black p-5">
+              <figure key={r.name+r.city} className="flex flex-col rounded-[22px] border border-[#5C4B2E] bg-[#26201A] p-5">
                 <blockquote className="flex-1 text-sm leading-relaxed text-white [overflow-wrap:anywhere]">“{r.text}”</blockquote>
-                <figcaption className="mt-4 border-t border-[#3A2F1B] pt-3"><p className="text-sm font-bold text-white">{r.name} · {r.city}</p><p className="mt-0.5 text-sm text-[var(--muted)]">A acheté : {r.product}</p></figcaption>
+                <figcaption className="mt-4 border-t border-[#5C4B2E] pt-3"><p className="text-sm font-bold text-white">{r.name} · {r.city}</p><p className="mt-0.5 text-sm text-[var(--muted)]">A acheté : {r.product}</p></figcaption>
               </figure>
             ))}
-            <div className="flex flex-col justify-center rounded-[22px] border border-dashed border-[#D4AF37]/70 bg-black p-5 text-center">
+            <div className="flex flex-col justify-center rounded-[22px] border border-dashed border-[#D4AF37]/70 bg-[#26201A] p-5 text-center">
               <p className="font-serif-luxe text-2xl font-semibold text-white">Votre avis compte.</p><p className="mt-2 text-sm text-[var(--muted)]">Après votre commande, racontez-nous votre parfum sur Instagram.</p><button onClick={goShop} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Trouver mon parfum</button>
             </div>
           </div>
@@ -755,9 +757,9 @@ export default function App(){
         <h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Vos questions, nos réponses.</h2>
         <div className="mt-6 max-w-3xl space-y-3">
           {FAQS.map((item,idx)=>(
-            <div key={item.q} className="overflow-hidden rounded-2xl border border-[#3A2F1B] bg-[#14110C]">
+            <div key={item.q} className="overflow-hidden rounded-2xl border border-[#5C4B2E] bg-[#2E271F]">
               <button type="button" onClick={()=>setOpenFaq(openFaq===idx?null:idx)} aria-expanded={openFaq===idx} className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left font-bold text-white sm:px-5"><span className="[overflow-wrap:anywhere]">{item.q}</span><ChevronDown size={18} className={`shrink-0 text-[#E8C96A] transition-transform ${openFaq===idx?'rotate-180':''}`}/></button>
-              {openFaq===idx && <p className="border-t border-[#3A2F1B] px-4 py-4 text-sm leading-relaxed text-[var(--muted)] sm:px-5">{item.a}</p>}
+              {openFaq===idx && <p className="border-t border-[#5C4B2E] px-4 py-4 text-sm leading-relaxed text-[var(--muted)] sm:px-5">{item.a}</p>}
             </div>
           ))}
         </div>
@@ -767,108 +769,109 @@ export default function App(){
       <section id="contact" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">CONTACT · {CITY.toUpperCase()}</p><h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Parlons de votre parfum.</h2><p className="mt-3 max-w-xl text-sm text-[var(--muted)]">Une question sur une référence, un format ou une commande&nbsp;? Contactez Le ParfumeuR directement.</p></div>
-          <div className="flex items-center gap-3 rounded-full border border-[#3A2F1B] bg-[#14110C] px-4 py-2.5"><LogoMark size={34}/><span className="gold-text font-serif-luxe text-xl font-bold">Le ParfumeuR</span></div>
+          <div className="flex items-center gap-3 rounded-full border border-[#5C4B2E] bg-[#2E271F] px-4 py-2.5"><LogoMark size={34}/><span className="gold-text font-serif-luxe text-xl font-bold">Le ParfumeuR</span></div>
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Phone size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Appeler</h3><p className="mt-1 text-sm text-[var(--muted)] [overflow-wrap:anywhere]">{PHONE_DISPLAY}</p><a href="tel:+33673491585" target="_blank" rel="noopener" className="gold-btn mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold">Appeler <ArrowRight size={15}/></a></div>
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Mail size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Email</h3><p className="mt-1 text-sm text-[var(--muted)] [overflow-wrap:anywhere]">{EMAIL}</p><a href={`mailto:${EMAIL}`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D4AF37] px-4 py-2.5 text-sm font-bold text-[#E8C96A]">Envoyer un email <ArrowRight size={15}/></a></div>
-          <div className="rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-black text-[#E8C96A]"><Instagram size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Instagram</h3><p className="mt-1 text-sm text-[var(--muted)]">Retrouvez la boutique sur Instagram&nbsp;:</p><p className="mt-2 inline-flex items-center gap-2 font-bold text-[#E8C96A] [overflow-wrap:anywhere]"><Instagram size={16}/> {INSTA}</p><p className="mt-3 text-sm text-[var(--muted)]">Pseudo à rechercher dans Instagram.</p></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Phone size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Appeler</h3><p className="mt-1 text-sm text-[var(--muted)] [overflow-wrap:anywhere]">{PHONE_DISPLAY}</p><a href="tel:+33673491585" target="_blank" rel="noopener" className="gold-btn mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold">Appeler <ArrowRight size={15}/></a></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Mail size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Email</h3><p className="mt-1 text-sm text-[var(--muted)] [overflow-wrap:anywhere]">{EMAIL}</p><a href={`mailto:${EMAIL}`} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#D4AF37] px-4 py-2.5 text-sm font-bold text-[#E8C96A]">Envoyer un email <ArrowRight size={15}/></a></div>
+          <div className="rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5"><span className="grid h-11 w-11 place-items-center rounded-full border border-[#D4AF37]/70 bg-[#26201A] text-[#E8C96A]"><Instagram size={20}/></span><h3 className="mt-4 text-lg font-bold text-white">Instagram</h3><p className="mt-1 text-sm text-[var(--muted)]">Retrouvez la boutique sur Instagram&nbsp;:</p><p className="mt-2 inline-flex items-center gap-2 font-bold text-[#E8C96A] [overflow-wrap:anywhere]"><Instagram size={16}/> {INSTA}</p><p className="mt-3 text-sm text-[var(--muted)]">Pseudo à rechercher dans Instagram.</p></div>
         </div>
       </section>
 
       {/* LEGAL */}
       <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-        <div className="max-w-4xl rounded-[22px] border border-[#3A2F1B] bg-[#14110C] p-5 sm:p-6"><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">TRANSPARENCE</p><h2 className="mt-2 font-serif-luxe text-3xl font-semibold text-white sm:text-4xl">Des parfums inspirés, jamais des copies.</h2><p className="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">Tous les produits ont été créés à partir de parfums connus, en s’en inspirant. Toute référence aux marques ou noms est utilisée uniquement de façon descriptive. Les marques appartiennent à leurs propriétaires. Produit original CHOGAN / OLFAZETA, ce ne sont ni des copies ni des contrefaçons. Les parfums ouverts ne sont ni repris, ni échangés.</p></div>
+        <div className="max-w-4xl rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5 sm:p-6"><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">TRANSPARENCE</p><h2 className="mt-2 font-serif-luxe text-3xl font-semibold text-white sm:text-4xl">Des parfums inspirés, jamais des copies.</h2><p className="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">Tous les produits ont été créés à partir de parfums connus, en s’en inspirant. Toute référence aux marques ou noms est utilisée uniquement de façon descriptive. Les marques appartiennent à leurs propriétaires. Produit original CHOGAN / OLFAZETA, ce ne sont ni des copies ni des contrefaçons. Les parfums ouverts ne sont ni repris, ni échangés.</p></div>
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#3A2F1B] bg-black text-white">
+      <footer className="border-t border-[#5C4B2E] bg-[#26201A] text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
           <div><div className="flex items-center gap-3"><LogoMark size={46}/><div><p className="gold-text font-serif-luxe text-3xl font-bold leading-none">Le ParfumeuR</p><p className="mt-1 text-sm font-bold tracking-[.25em] text-white">CHOGAN · OLFAZETA</p></div></div><p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">Parfumez-vous sans vous ruiner&nbsp;! CHOGAN — L’élégance peut être abordable. Classiques en 15, 30 et 70 ml ; Luxe en 15, 30, 50 ou 70 ml selon la référence.</p><p className="mt-3 flex items-center gap-2 text-sm text-white/65"><MapPin size={16} className="shrink-0 text-[#D4AF37]"/> {CITY}</p></div>
           <div><h3 className="text-sm font-bold tracking-widest text-[#E8C96A]">CONTACT</h3><ul className="mt-3 space-y-3 text-sm text-white/75"><li className="flex gap-2"><Mail size={16} className="mt-0.5 shrink-0 text-[#D4AF37]"/> <a href={`mailto:${EMAIL}`} target="_blank" rel="noopener" className="underline [overflow-wrap:anywhere]">{EMAIL}</a></li><li className="flex gap-2"><Phone size={16} className="mt-0.5 shrink-0 text-[#D4AF37]"/> <a href="tel:+33673491585" target="_blank" rel="noopener" className="underline">{PHONE_DISPLAY}</a></li><li className="flex gap-2"><Instagram size={16} className="mt-0.5 shrink-0 text-[#D4AF37]"/> <span className="[overflow-wrap:anywhere]">{INSTA}</span></li></ul><div className="mt-4 flex flex-wrap gap-2"><a href="tel:+33673491585" target="_blank" rel="noopener" className="gold-btn inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold"><Phone size={15}/> Appeler</a></div></div>
-          <div><h3 className="text-sm font-bold tracking-widest text-[#E8C96A]">NOS PRIX</h3><ul className="mt-3 space-y-2 text-sm text-white/75"><li>Classique 15 ml — <strong className="text-white">11,90 €</strong></li><li>Classique 30 ml — <strong className="text-white">18 €</strong></li><li>Classique 70 ml — <strong className="text-white">35 €</strong></li><li>Luxe 30 ml — <strong className="text-white">23,50 € à 29,50 €</strong></li><li>Luxe 70 ml — <strong className="text-white">45 € à 57 €</strong></li><li>Luxury 50 ml — <strong className="text-white">52 € à 65 €</strong></li><li>Luxury Mixte 30 ml — <strong className="text-white">23,50 € à 29,50 €</strong></li><li>Luxury Mixte 70 ml — <strong className="text-white">48 € à 57 €</strong></li><li>Main propre — <strong className="text-white">2 €</strong></li><li>Livraison à domicile — <strong className="text-white">4,50 €</strong></li></ul><div className="mt-5 border-t border-[#3A2F1B] pt-4"><PaymentBadges/><p className="mt-2 text-sm text-white/50">Paiement avant la livraison, uniquement par Stripe : Carte, Apple Pay, Bancontact ou Google Pay.</p></div><button onClick={goShop} className="mt-4 rounded-full border border-[#D4AF37] px-4 py-2.5 text-sm font-bold text-[#E8C96A]">Retour à la boutique</button></div>
+          <div><h3 className="text-sm font-bold tracking-widest text-[#E8C96A]">NOS PRIX</h3><ul className="mt-3 space-y-2 text-sm text-white/75"><li>Recharge Classique 15 ml — <strong className="text-white">11,90 €</strong></li><li>Classique 30 ml — <strong className="text-white">18 €</strong></li><li>Classique 70 ml — <strong className="text-white">35 €</strong></li><li>Luxe 30 ml — <strong className="text-white">23,50 € à 29,50 €</strong></li><li>Luxe 70 ml — <strong className="text-white">45 € à 57 €</strong></li><li>Luxury 50 ml — <strong className="text-white">52 € à 65 €</strong></li><li>Luxury Mixte 30 ml — <strong className="text-white">23,50 € à 29,50 €</strong></li><li>Luxury Mixte 70 ml — <strong className="text-white">48 € à 57 €</strong></li><li>Recharge Luxe &amp; Luxury 15 ml — <strong className="text-white">17,90 €</strong></li><li>Main propre — <strong className="text-white">2 €</strong></li><li>Livraison à domicile — <strong className="text-white">4,50 €</strong></li></ul><div className="mt-5 border-t border-[#5C4B2E] pt-4"><PaymentBadges/><p className="mt-2 text-sm text-white/50">Paiement avant la livraison, uniquement par Stripe : Carte, Apple Pay, Bancontact ou Google Pay.</p></div><button onClick={goShop} className="mt-4 rounded-full border border-[#D4AF37] px-4 py-2.5 text-sm font-bold text-[#E8C96A]">Retour à la boutique</button></div>
         </div>
-        <div className="border-t border-[#3A2F1B]"><div className="mx-auto max-w-7xl px-4 py-4 sm:px-6"><p className="text-sm text-white/50">© {new Date().getFullYear()} Le ParfumeuR — CHOGAN / OLFAZETA · Produits originaux inspirés, ni copies ni contrefaçons.</p><p className="mt-1 text-sm text-white/50">Parfums inspirés des grandes maisons, non affiliés aux marques citées.</p></div></div>
+        <div className="border-t border-[#5C4B2E]"><div className="mx-auto max-w-7xl px-4 py-4 sm:px-6"><p className="text-sm text-white/50">© {new Date().getFullYear()} Le ParfumeuR — CHOGAN / OLFAZETA · Produits originaux inspirés, ni copies ni contrefaçons.</p><p className="mt-1 text-sm text-white/50">Parfums inspirés des grandes maisons, non affiliés aux marques citées.</p></div></div>
       </footer>
 
       {/* TIROIR FILTRER · TRIER */}
       {filterOpen && <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 pt-[max(1rem,var(--safe-area-inset-top))] pb-4" role="dialog" aria-modal="true" aria-label="Filtrer et trier">
-        <div className="flex min-h-full items-center justify-center px-3 sm:justify-end sm:px-5"><div className="w-full max-w-[430px] overflow-hidden rounded-[24px] border border-[#3A2F1B] bg-[#14110C] shadow-2xl">
-          <div className="flex items-center justify-between border-b border-[#3A2F1B] px-5 py-4"><div><h2 className="font-serif-luxe text-2xl font-semibold text-white">Filtrer · Trier</h2><p className="text-sm text-[var(--muted)]">{displayCount} {category==='Étuis' ? `étui${displayCount>1?'s':''} trouvé${displayCount>1?'s':''}` : `parfum${displayCount>1?'s':''} trouvé${displayCount>1?'s':''}`}</p></div><button onClick={()=>setFilterOpen(false)} className="rounded-full bg-black p-2 text-white" aria-label="Fermer les filtres"><X size={18}/></button></div>
+        <div className="flex min-h-full items-center justify-center px-3 sm:justify-end sm:px-5"><div className="w-full max-w-[430px] overflow-hidden rounded-[24px] border border-[#5C4B2E] bg-[#2E271F] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-[#5C4B2E] px-5 py-4"><div><h2 className="font-serif-luxe text-2xl font-semibold text-white">Filtrer · Trier</h2><p className="text-sm text-[var(--muted)]">{displayCount} {category==='Étuis' ? `étui${displayCount>1?'s':''} trouvé${displayCount>1?'s':''}` : `parfum${displayCount>1?'s':''} trouvé${displayCount>1?'s':''}`}</p></div><button onClick={()=>setFilterOpen(false)} className="rounded-full bg-[#26201A] p-2 text-white" aria-label="Fermer les filtres"><X size={18}/></button></div>
           <div className="space-y-5 px-5 py-5">
-            <div><label className="mb-2 block text-sm font-bold text-white" htmlFor="recherche-tiroir">Recherche</label><div className="relative"><Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"/><input id="recherche-tiroir" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Recherche par nom, référence ou maison…" className="w-full rounded-full border border-[#3A2F1B] bg-black py-3 pl-10 pr-4 text-sm text-white placeholder:text-[#8A7F62]" /></div></div>
-            <div><p className="mb-2 text-sm font-bold text-white">Catégorie</p><div className="flex flex-wrap gap-2">{CATEGORIES.map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#3A2F1B] bg-black text-white'}`}>{v==='Tous'?'Tous':v}</button>)}</div></div>
-            <div><p className="mb-2 text-sm font-bold text-white">Luxe par genre</p><div className="flex flex-wrap gap-2">{(['Luxe','Luxe Femme','Luxe Homme'] as Category[]).map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#3A2F1B] bg-black text-white'}`}>{v==='Luxe'?'Tous Luxe':v}</button>)}</div><p className="mt-2 text-sm text-[var(--muted)]">Tous Luxe affiche les Luxe Femme et Luxe Homme.</p></div>
-            <div><p className="mb-2 text-sm font-bold text-white">Luxury par genre</p><div className="flex flex-wrap gap-2">{(['Luxury','Luxury Femme','Luxury Homme','Luxury Mixte'] as Category[]).map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#3A2F1B] bg-black text-white'}`}>{v==='Luxury'?'Tous Luxury':v}</button>)}</div><p className="mt-2 text-sm text-[var(--muted)]">Tous Luxury affiche les Luxury Femme, Luxury Homme et Luxury Mixte.</p></div>
-            <div><p className="mb-2 text-sm font-bold text-white">Format</p><div className="flex flex-wrap gap-2">{(['Tous',15,30,50,70] as const).map(v=><button key={String(v)} type="button" onClick={()=>setSize(v)} aria-pressed={size===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${size===v?'chip-active':'border-[#3A2F1B] bg-black text-white'}`}>{v==='Tous'?'Tous formats':`${v} ml`}</button>)}</div></div>
-            <div><label className="mb-2 block text-sm font-bold text-white" htmlFor="tri-tiroir">Tri</label><div className="relative"><select id="tri-tiroir" value={sort} onChange={e=>setSort(e.target.value as any)} className="w-full appearance-none rounded-full border border-[#D4AF37]/70 bg-black px-4 py-3 pr-9 text-sm font-bold text-white"><option value="pertinence">Meilleures ventes</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="nom">Nom A → Z</option></select><ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#E8C96A]"/></div></div>
+            <div><label className="mb-2 block text-sm font-bold text-white" htmlFor="recherche-tiroir">Recherche</label><div className="relative"><Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)]"/><input id="recherche-tiroir" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Recherche par nom, référence ou maison…" className="w-full rounded-full border border-[#5C4B2E] bg-[#26201A] py-3 pl-10 pr-4 text-sm text-white placeholder:text-[#8A7F62]" /></div></div>
+            <div><p className="mb-2 text-sm font-bold text-white">Catégorie</p><div className="flex flex-wrap gap-2">{CATEGORIES.map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#5C4B2E] bg-[#26201A] text-white'}`}>{v==='Tous'?'Tous':v}</button>)}</div></div>
+            <div><p className="mb-2 text-sm font-bold text-white">Luxe par genre</p><div className="flex flex-wrap gap-2">{(['Luxe','Luxe Femme','Luxe Homme'] as Category[]).map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#5C4B2E] bg-[#26201A] text-white'}`}>{v==='Luxe'?'Tous Luxe':v}</button>)}</div><p className="mt-2 text-sm text-[var(--muted)]">Tous Luxe affiche les Luxe Femme et Luxe Homme.</p></div>
+            <div><p className="mb-2 text-sm font-bold text-white">Luxury par genre</p><div className="flex flex-wrap gap-2">{(['Luxury','Luxury Femme','Luxury Homme','Luxury Mixte'] as Category[]).map(v=><button key={v} type="button" onClick={()=>setCategory(v)} aria-pressed={category===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${category===v?'chip-active':'border-[#5C4B2E] bg-[#26201A] text-white'}`}>{v==='Luxury'?'Tous Luxury':v}</button>)}</div><p className="mt-2 text-sm text-[var(--muted)]">Tous Luxury affiche les Luxury Femme, Luxury Homme et Luxury Mixte.</p></div>
+            <div><p className="mb-2 text-sm font-bold text-white">Format</p><div className="flex flex-wrap gap-2">{(['Tous',30,50,70] as const).map(v=><button key={String(v)} type="button" onClick={()=>setSize(v)} aria-pressed={size===v} className={`min-h-[44px] rounded-full border px-4 text-sm font-bold ${size===v?'chip-active':'border-[#5C4B2E] bg-[#26201A] text-white'}`}>{v==='Tous'?'Tous formats':`${v} ml`}</button>)}</div></div>
+            <div><label className="mb-2 block text-sm font-bold text-white" htmlFor="tri-tiroir">Tri</label><div className="relative"><select id="tri-tiroir" value={sort} onChange={e=>setSort(e.target.value as any)} className="w-full appearance-none rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-4 py-3 pr-9 text-sm font-bold text-white"><option value="pertinence">Meilleures ventes</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="nom">Nom A → Z</option></select><ChevronDown size={16} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#E8C96A]"/></div></div>
           </div>
-          <div className="flex gap-2 border-t border-[#3A2F1B] bg-black px-5 py-4"><button onClick={resetFilters} className="min-h-[44px] flex-1 rounded-full border border-[#D4AF37] px-4 text-sm font-bold text-[#E8C96A]">Effacer</button><button onClick={()=>{setVisible(24);setFilterOpen(false);goShop();}} className="gold-btn min-h-[44px] flex-1 rounded-full px-4 text-sm font-bold">Voir les résultats</button></div>
+          <div className="flex gap-2 border-t border-[#5C4B2E] bg-[#26201A] px-5 py-4"><button onClick={resetFilters} className="min-h-[44px] flex-1 rounded-full border border-[#D4AF37] px-4 text-sm font-bold text-[#E8C96A]">Effacer</button><button onClick={()=>{setVisible(24);setFilterOpen(false);goShop();}} className="gold-btn min-h-[44px] flex-1 rounded-full px-4 text-sm font-bold">Voir les résultats</button></div>
         </div></div>
       </div>}
 
       {/* FICHE PRODUIT DÉTAILLÉE */}
       {detailFamily && (()=>{ const f = detailFamily; const info = getNotes(f); const chosen = detailSize!==undefined ? (f.variants.find(v=>v.size===detailSize) ?? effectiveVariant(f)) : effectiveVariant(f); const similar = getSimilar(f); const refNum = f.ref.replace(/[WMU]/g,''); return (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 pb-4 pt-[max(1rem,var(--safe-area-inset-top))]" role="dialog" aria-modal="true" aria-label={`Fiche de ${f.name}`}>
-          <div className="flex min-h-full items-center justify-center px-3"><div className="w-full max-w-[860px] overflow-hidden rounded-[26px] border border-[#3A2F1B] bg-[#14110C] shadow-2xl">
-            <div className="flex items-start justify-between px-5 pt-5"><div><p className="text-sm font-bold tracking-[.25em] text-[#E8C96A]">FICHE PRODUIT · RÉF {f.ref}{ALTERNATE_REFS[f.ref] ? ` · AUSSI RÉF. ${ALTERNATE_REFS[f.ref]}` : ''}</p><p className="mt-1 text-sm text-[var(--muted)]">{f.tier==='Luxe' || f.tier==='Luxury' ? `${f.tier} - ${f.gender}` : `${f.tier} · ${f.gender}`}</p></div><button onClick={()=>setDetailFamily(null)} className="rounded-full bg-black p-2 text-white" aria-label="Fermer la fiche produit"><X size={18}/></button></div>
+          <div className="flex min-h-full items-center justify-center px-3"><div className="w-full max-w-[860px] overflow-hidden rounded-[26px] border border-[#5C4B2E] bg-[#2E271F] shadow-2xl">
+            <div className="flex items-start justify-between px-5 pt-5"><div><p className="text-sm font-bold tracking-[.25em] text-[#E8C96A]">FICHE PRODUIT · RÉF {f.ref}{ALTERNATE_REFS[f.ref] ? ` · AUSSI RÉF. ${ALTERNATE_REFS[f.ref]}` : ''}</p><p className="mt-1 text-sm text-[var(--muted)]">{f.tier==='Luxe' || f.tier==='Luxury' ? `${f.tier} - ${f.gender}` : `${f.tier} · ${f.gender}`}</p></div><button onClick={()=>setDetailFamily(null)} className="rounded-full bg-[#26201A] p-2 text-white" aria-label="Fermer la fiche produit"><X size={18}/></button></div>
             <div className="grid gap-5 px-5 py-5 sm:px-6 md:grid-cols-[.9fr_1.1fr]">
-              <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]/60"><BottleVisual f={f} refNumber={refNum} size={chosen.size} /><div className="bg-black px-4 py-3 text-center"><p className="text-sm text-[var(--muted)]">Produit original CHOGAN / OLFAZETA</p></div></div>
+              <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]/60"><BottleVisual f={f} refNumber={refNum} size={chosen.size} /><div className="bg-[#26201A] px-4 py-3 text-center"><p className="text-sm text-[var(--muted)]">Produit original CHOGAN / OLFAZETA</p></div></div>
               <div className="min-w-0">
-                {getBadges(f).length>0 && <div className="flex flex-wrap gap-1.5">{getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-black px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>)}</div>}
-                <h2 className="mt-2 font-serif-luxe text-4xl font-bold leading-none text-[#E8C96A] [overflow-wrap:anywhere] sm:text-5xl">{f.name}</h2>
-                <p className="mt-2 text-lg font-bold uppercase tracking-[.12em] text-white/85 [overflow-wrap:anywhere]">Inspiré de {f.brand}</p>
+                {getBadges(f).length>0 && <div className="flex flex-wrap gap-1.5">{getBadges(f).map(b=><span key={b} className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-2.5 py-1 text-xs font-extrabold tracking-[.12em] text-[#E8C96A]">{b}</span>)}</div>}
+                <p className="mt-2 text-lg font-bold uppercase tracking-[.12em] text-white/85">Inspiré de</p>
+                <h2 className="mt-1 font-serif-luxe text-4xl font-bold leading-none text-[#E8C96A] [overflow-wrap:anywhere] sm:text-5xl">{f.name}</h2>
+                <p className="mt-2 text-sm font-extrabold uppercase tracking-[.12em] text-[var(--muted)] [overflow-wrap:anywhere]">{f.brand}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{info.description}</p>
-                <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Notes principales</p><div className="mt-2 flex flex-wrap gap-2">{info.notes.map(n=><span key={n} className="rounded-full border border-[#D4AF37]/70 bg-black px-3 py-1.5 text-sm font-bold text-white">{n}</span>)}</div></div>
-                <div className="mt-4 rounded-2xl border border-[#3A2F1B] bg-black p-4"><p className="text-sm font-bold uppercase tracking-wider text-[#E8C96A]">Pyramide olfactive</p><ul className="mt-2 space-y-1.5 text-sm"><li><strong className="text-white">Tête :</strong> <span className="text-[var(--muted)]">{info.tete}</span></li><li><strong className="text-white">Cœur :</strong> <span className="text-[var(--muted)]">{info.coeur}</span></li><li><strong className="text-white">Fond :</strong> <span className="text-[var(--muted)]">{info.fond}</span></li></ul></div>
-                <p className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-black px-4 py-3 text-sm leading-relaxed text-[#E8C96A]"><strong>Pour qui ?</strong> {info.pourQui}</p>
-                <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Choisissez votre format</p><div className="mt-2 flex flex-wrap gap-2">{f.variants.map(v=><button key={v.id} type="button" onClick={()=>setDetailSize(v.size)} aria-pressed={chosen.size===v.size} className={`min-h-[44px] rounded-xl border px-3 py-2.5 text-sm font-extrabold ${chosen.size===v.size?'border-[#D4AF37] bg-black text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-black text-white'}`}>{`${v.size} ml`} · {fmt(v.price)}</button>)}</div></div>
+                <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Notes principales</p><div className="mt-2 flex flex-wrap gap-2">{info.notes.map(n=><span key={n} className="rounded-full border border-[#D4AF37]/70 bg-[#26201A] px-3 py-1.5 text-sm font-bold text-white">{n}</span>)}</div></div>
+                <div className="mt-4 rounded-2xl border border-[#5C4B2E] bg-[#26201A] p-4"><p className="text-sm font-bold uppercase tracking-wider text-[#E8C96A]">Pyramide olfactive</p><ul className="mt-2 space-y-1.5 text-sm"><li><strong className="text-white">Tête :</strong> <span className="text-[var(--muted)]">{info.tete}</span></li><li><strong className="text-white">Cœur :</strong> <span className="text-[var(--muted)]">{info.coeur}</span></li><li><strong className="text-white">Fond :</strong> <span className="text-[var(--muted)]">{info.fond}</span></li></ul></div>
+                <p className="mt-4 rounded-2xl border border-[#D4AF37]/50 bg-[#26201A] px-4 py-3 text-sm leading-relaxed text-[#E8C96A]"><strong>Pour qui ?</strong> {info.pourQui}</p>
+                <div className="mt-4"><p className="text-sm font-bold uppercase tracking-wider text-[var(--muted)]">Choisissez votre format</p><div className="mt-2 flex flex-wrap gap-2">{f.variants.map(v=><button key={v.id} type="button" onClick={()=>setDetailSize(v.size)} aria-pressed={chosen.size===v.size} className={`min-h-[44px] rounded-xl border px-3 py-2.5 text-sm font-extrabold ${chosen.size===v.size?'border-[#D4AF37] bg-[#26201A] text-[#E8C96A] shadow-[inset_0_0_0_1px_rgba(212,175,55,.7)]':'border-[#D4AF37]/70 bg-[#26201A] text-white'}`}>{`${v.size} ml`} · {fmt(v.price)}</button>)}</div></div>
                 <p className="mt-3 text-sm text-[var(--muted)]">Format {`${chosen.size} ml`} · <strong className="text-2xl text-[#E8C96A]">{fmt(chosen.price)}</strong></p>
                 <button onClick={()=>{add(chosen); setDetailFamily(null);}} className="gold-btn mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 text-sm font-extrabold"><Plus size={16}/> Ajouter — {fmt(chosen.price)}</button>
               </div>
             </div>
-            <div className="border-t border-[#3A2F1B] px-5 py-5 sm:px-6"><h3 className="font-serif-luxe text-2xl font-semibold text-white">Vous aimerez aussi</h3><div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">{similar.map(s=>{ const sv = s.variants.find(x=>x.size===(s.tier==='Luxury' ? 50 : 70)) ?? s.variants.find(x=>x.size===50) ?? s.variants[0]; return (<button key={s.ref} type="button" onClick={()=>{setDetailFamily(s); setDetailSize(undefined);}} className="overflow-hidden rounded-2xl border border-[#3A2F1B] bg-black text-left"><span className="block"><BottleVisual f={s} refNumber={s.ref.replace(/[WMU]/g,'')} size={sv.size} /></span><span className="block px-2 pb-3 pt-2 text-center sm:px-3"><span className="block text-xs font-extrabold uppercase tracking-wider text-[#E8C96A] [overflow-wrap:anywhere]">{s.brand}</span><span className="mt-0.5 block font-serif-luxe text-[15px] font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-lg">{s.name}</span><span className="mt-0.5 block text-sm font-extrabold text-[#E8C96A]">{fmt(sv.price)}</span></span></button>); })}</div></div>
+            <div className="border-t border-[#5C4B2E] px-5 py-5 sm:px-6"><h3 className="font-serif-luxe text-2xl font-semibold text-white">Vous aimerez aussi</h3><div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">{similar.map(s=>{ const sv = s.variants.find(x=>x.size===(s.tier==='Luxury' ? 50 : 70)) ?? s.variants.find(x=>x.size===50) ?? s.variants[0]; return (<button key={s.ref} type="button" onClick={()=>{setDetailFamily(s); setDetailSize(undefined);}} className="overflow-hidden rounded-2xl border border-[#5C4B2E] bg-[#26201A] text-left"><span className="block"><BottleVisual f={s} refNumber={s.ref.replace(/[WMU]/g,'')} size={sv.size} /></span><span className="block px-2 pb-3 pt-2 text-center sm:px-3"><span className="block text-xs font-extrabold uppercase tracking-wider text-[#E8C96A] [overflow-wrap:anywhere]">{s.brand}</span><span className="mt-0.5 block font-serif-luxe text-[15px] font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-lg">{s.name}</span><span className="mt-0.5 block text-sm font-extrabold text-[#E8C96A]">{fmt(sv.price)}</span></span></button>); })}</div></div>
           </div></div>
         </div>
       ); })()}
 
       {/* CART DRAWER */}
       {cartOpen && <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 pb-4 pt-[max(1rem,var(--safe-area-inset-top))]" role="dialog" aria-modal="true" aria-label="Panier">
-        <div className="flex min-h-full items-center justify-center px-3 sm:justify-end sm:px-5"><div className="w-full max-w-[430px] overflow-hidden rounded-[24px] border border-[#3A2F1B] bg-[#14110C] shadow-2xl">
-          <div className="flex items-center justify-between border-b border-[#3A2F1B] px-5 py-4"><div><h2 className="font-serif-luxe text-2xl font-semibold text-white">Votre panier</h2><p className="text-sm text-[var(--muted)]">{count} article{count>1?'s':''} · {deliveryLabel} {fmt(delivery)}</p></div><button onClick={()=>setCartOpen(false)} className="rounded-full bg-black p-2 text-white" aria-label="Fermer le panier"><X size={18}/></button></div>
+        <div className="flex min-h-full items-center justify-center px-3 sm:justify-end sm:px-5"><div className="w-full max-w-[430px] overflow-hidden rounded-[24px] border border-[#5C4B2E] bg-[#2E271F] shadow-2xl">
+          <div className="flex items-center justify-between border-b border-[#5C4B2E] px-5 py-4"><div><h2 className="font-serif-luxe text-2xl font-semibold text-white">Votre panier</h2><p className="text-sm text-[var(--muted)]">{count} article{count>1?'s':''} · {deliveryLabel} {fmt(delivery)}</p></div><button onClick={()=>setCartOpen(false)} className="rounded-full bg-[#26201A] p-2 text-white" aria-label="Fermer le panier"><X size={18}/></button></div>
           {cart.length>0 && !isFreeShipping && <div className="px-5 pt-4"><p className="text-sm text-[var(--muted)]">Plus que {fmt(remainingForFreeShipping)} pour la livraison offerte.</p></div>}
           <div className="max-h-[52vh] overflow-y-auto px-5 py-3">
             {cart.length===0 && !orderResult ? <div className="py-10 text-center"><ShoppingBag size={36} className="mx-auto text-[#D4AF37]"/><p className="mt-3 font-serif-luxe text-2xl text-white">Votre panier est vide.</p><p className="mt-1 text-sm text-[var(--muted)]">Ajoutez une inspiration pour commencer.</p><button onClick={()=>setCartOpen(false)} className="mt-4 rounded-full border border-[#D4AF37] px-4 py-2.5 text-sm font-bold text-[#E8C96A]">Explorer la boutique</button></div> : cart.length===0 ? null :
-            cart.map(i=><div key={i.product.id} className="flex gap-3 border-b border-[#3A2F1B] py-3 last:border-0"><div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#3A2F1B] bg-black font-serif-luxe text-lg text-[#E8C96A]">{i.product.ref}</div><div className="min-w-0 flex-1"><p className="text-sm font-bold text-white [overflow-wrap:anywhere]">{rechargeLuxeLabel(i.product)}</p><p className="text-sm text-[var(--muted)]">{i.product.brand} · {fmtSize(i.product)}</p><div className="mt-2 flex items-center justify-between"><span className="inline-flex items-center rounded-full border border-[#3A2F1B]"><button onClick={()=>changeQty(i.product.id,-1)} className="p-1.5" aria-label="Diminuer la quantité"><Minus size={14}/></button><span className="px-2 text-sm font-bold">{i.qty}</span><button onClick={()=>changeQty(i.product.id,1)} className="p-1.5" aria-label="Augmenter la quantité"><Plus size={14}/></button></span><span className="font-bold text-[#E8C96A]">{fmt(i.product.price*i.qty)}</span></div></div><button onClick={()=>remove(i.product.id)} className="self-start p-1 text-[var(--muted)]" aria-label={`Supprimer ${i.product.name}`}><Trash2 size={17}/></button></div>)}
+            cart.map(i=><div key={i.product.id} className="flex gap-3 border-b border-[#5C4B2E] py-3 last:border-0"><div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-[#5C4B2E] bg-[#26201A] font-serif-luxe text-lg text-[#E8C96A]">{i.product.ref}</div><div className="min-w-0 flex-1"><p className="text-sm font-bold text-white [overflow-wrap:anywhere]">{rechargeLuxeLabel(i.product)}</p><p className="text-sm text-[var(--muted)]">{i.product.brand} · {fmtSize(i.product)}</p><div className="mt-2 flex items-center justify-between"><span className="inline-flex items-center rounded-full border border-[#5C4B2E]"><button onClick={()=>changeQty(i.product.id,-1)} className="p-1.5" aria-label="Diminuer la quantité"><Minus size={14}/></button><span className="px-2 text-sm font-bold">{i.qty}</span><button onClick={()=>changeQty(i.product.id,1)} className="p-1.5" aria-label="Augmenter la quantité"><Plus size={14}/></button></span><span className="font-bold text-[#E8C96A]">{fmt(i.product.price*i.qty)}</span></div></div><button onClick={()=>remove(i.product.id)} className="self-start p-1 text-[var(--muted)]" aria-label={`Supprimer ${i.product.name}`}><Trash2 size={17}/></button></div>)}
           </div>
-          {(cart.length>0 || orderResult) && <div className="border-t border-[#3A2F1B] bg-black px-5 py-4">
+          {(cart.length>0 || orderResult) && <div className="border-t border-[#5C4B2E] bg-[#26201A] px-5 py-4">
             {orderResult ? <div className="py-2">
-              <div className="text-center"><CheckCircle2 size={44} className="mx-auto text-[#7BC49A]"/><h3 className="mt-3 font-serif-luxe text-3xl font-semibold leading-tight text-white">Merci pour votre achat !</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Votre paiement est confirmé. Un reçu est envoyé à <strong className="text-white [overflow-wrap:anywhere]">{orderResult.email}</strong></p><div className="mt-4 inline-block rounded-2xl border border-[#3A2F1B] bg-[#14110C] px-4 py-3 text-sm">Numéro de commande : <strong className="block text-lg text-[#E8C96A]">{orderResult.numero}</strong></div><p className="mt-3 text-sm text-[var(--muted)]">Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
-              <div className="mt-4 rounded-2xl border border-[#3A2F1B] bg-[#14110C] p-4 text-left"><p className="text-sm font-bold tracking-widest text-white">RÉCAPITULATIF</p><div className="mt-3 space-y-2">{orderResult.items.map((item,idx)=><div key={`${item.name}-${idx}`} className="flex justify-between gap-3 text-sm"><span className="min-w-0 [overflow-wrap:anywhere]">{item.qty} × {item.name} <span className="text-[var(--muted)]">· {item.brand} · {item.size===0?'Étui seul':`${item.size} ml`}</span></span><strong className="shrink-0">{fmt(item.price*item.qty)}</strong></div>)}</div><div className="mt-3 space-y-1.5 border-t border-[#3A2F1B] pt-3 text-sm"><div className="flex justify-between gap-3"><span>Livraison</span><strong className="text-right">{orderResult.deliveryMethod==='main-propre'?'Livraison en main propre':orderResult.deliveryLabel} · {fmt(orderResult.delivery)}</strong></div><div className="flex justify-between gap-3"><span>Moyen de paiement</span><strong className="text-right">{orderResult.payment}</strong></div><div className="flex justify-between gap-3 border-t border-[#3A2F1B] pt-2 text-base"><span>Total</span><strong className="text-[#E8C96A]">{fmt(orderResult.total)}</strong></div></div></div>
+              <div className="text-center"><CheckCircle2 size={44} className="mx-auto text-[#7BC49A]"/><h3 className="mt-3 font-serif-luxe text-3xl font-semibold leading-tight text-white">Merci pour votre achat !</h3><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Votre paiement est confirmé. Un reçu est envoyé à <strong className="text-white [overflow-wrap:anywhere]">{orderResult.email}</strong></p><div className="mt-4 inline-block rounded-2xl border border-[#5C4B2E] bg-[#2E271F] px-4 py-3 text-sm">Numéro de commande : <strong className="block text-lg text-[#E8C96A]">{orderResult.numero}</strong></div><p className="mt-3 text-sm text-[var(--muted)]">Livraison en 8 à 10 jours ouvrables via Chogan.</p></div>
+              <div className="mt-4 rounded-2xl border border-[#5C4B2E] bg-[#2E271F] p-4 text-left"><p className="text-sm font-bold tracking-widest text-white">RÉCAPITULATIF</p><div className="mt-3 space-y-2">{orderResult.items.map((item,idx)=><div key={`${item.name}-${idx}`} className="flex justify-between gap-3 text-sm"><span className="min-w-0 [overflow-wrap:anywhere]">{item.qty} × {item.name} <span className="text-[var(--muted)]">· {item.brand} · {item.size===0?'Étui seul':`${item.size} ml`}</span></span><strong className="shrink-0">{fmt(item.price*item.qty)}</strong></div>)}</div><div className="mt-3 space-y-1.5 border-t border-[#5C4B2E] pt-3 text-sm"><div className="flex justify-between gap-3"><span>Livraison</span><strong className="text-right">{orderResult.deliveryMethod==='main-propre'?'Livraison en main propre':orderResult.deliveryLabel} · {fmt(orderResult.delivery)}</strong></div><div className="flex justify-between gap-3"><span>Moyen de paiement</span><strong className="text-right">{orderResult.payment}</strong></div><div className="flex justify-between gap-3 border-t border-[#5C4B2E] pt-2 text-base"><span>Total</span><strong className="text-[#E8C96A]">{fmt(orderResult.total)}</strong></div></div></div>
 
 
-              <div className="mt-4 rounded-2xl border border-[#D4AF37]/70 bg-[#14110C] p-4 text-left"><p className="font-bold text-white">Payé par Stripe — {fmt(orderResult.total)}</p><p className="mt-1 text-sm text-[var(--muted)]">Carte, Apple Pay, Bancontact, Google Pay</p><p className="mt-2 text-sm text-[var(--muted)]">Référence : <strong className="text-white">{orderResult.numero}</strong></p></div>
+              <div className="mt-4 rounded-2xl border border-[#D4AF37]/70 bg-[#2E271F] p-4 text-left"><p className="font-bold text-white">Payé par Stripe — {fmt(orderResult.total)}</p><p className="mt-1 text-sm text-[var(--muted)]">Carte, Apple Pay, Bancontact, Google Pay</p><p className="mt-2 text-sm text-[var(--muted)]">Référence : <strong className="text-white">{orderResult.numero}</strong></p></div>
               <button onClick={()=>{closeCart(); goShop();}} className="gold-btn mt-4 w-full rounded-full py-3.5 text-sm font-bold">Retour à la boutique</button></div> : <>
             <fieldset className="space-y-2"><legend className="mb-1 text-sm font-bold text-white">Livraison</legend>
-              <label className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-sm font-bold ${deliveryMethod==='domicile'?'border-[#D4AF37] bg-black text-[#E8C96A]':'border-[#3A2F1B] text-white'}`}><input type="radio" name="livraison-panier" checked={deliveryMethod==='domicile'} onChange={()=>changeDeliveryMethod('domicile')}/><span className="flex-1">Livraison à domicile <span className="block text-sm font-semibold text-[var(--muted)]">Gratuit dès 100 €</span></span><strong>{isFreeShipping ? 'Offerte' : '4,50 €'}</strong></label>
-              <label className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-sm font-bold ${deliveryMethod==='main-propre'?'border-[#D4AF37] bg-black text-[#E8C96A]':'border-[#3A2F1B] text-white'}`}><input type="radio" name="livraison-panier" checked={deliveryMethod==='main-propre'} onChange={()=>changeDeliveryMethod('main-propre')}/><span className="flex-1">Livraison en main propre</span><strong>{isFreeShipping ? 'Offerte' : '2 €'}</strong></label>
+              <label className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-sm font-bold ${deliveryMethod==='domicile'?'border-[#D4AF37] bg-[#26201A] text-[#E8C96A]':'border-[#5C4B2E] text-white'}`}><input type="radio" name="livraison-panier" checked={deliveryMethod==='domicile'} onChange={()=>changeDeliveryMethod('domicile')}/><span className="flex-1">Livraison à domicile <span className="block text-sm font-semibold text-[var(--muted)]">Gratuit dès 100 €</span></span><strong>{isFreeShipping ? 'Offerte' : '4,50 €'}</strong></label>
+              <label className={`flex cursor-pointer items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-sm font-bold ${deliveryMethod==='main-propre'?'border-[#D4AF37] bg-[#26201A] text-[#E8C96A]':'border-[#5C4B2E] text-white'}`}><input type="radio" name="livraison-panier" checked={deliveryMethod==='main-propre'} onChange={()=>changeDeliveryMethod('main-propre')}/><span className="flex-1">Livraison en main propre</span><strong>{isFreeShipping ? 'Offerte' : '2 €'}</strong></label>
             </fieldset>
             <p className="mt-2 text-sm text-[var(--muted)]">Livraison en 8 à 10 jours ouvrables via Chogan</p>
             <div className="mt-4"><PaymentOptions value={form.paiement} onChange={(v)=>setForm({...form,paiement:v})} idPrefix="panier" /></div>
             <div className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="nom-panier">Nom *</label><input id="nom-panier" value={form.nom} onChange={e=>setForm({...form,nom:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Martin"/>{errors.nom && <p className="mt-1 text-sm text-[#F08A7A]">{errors.nom}</p>}</div>
-                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="prenom-panier">Prénom *</label><input id="prenom-panier" value={form.prenom} onChange={e=>setForm({...form,prenom:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Léa"/>{errors.prenom && <p className="mt-1 text-sm text-[#F08A7A]">{errors.prenom}</p>}</div>
+                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="nom-panier">Nom *</label><input id="nom-panier" value={form.nom} onChange={e=>setForm({...form,nom:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Martin"/>{errors.nom && <p className="mt-1 text-sm text-[#F08A7A]">{errors.nom}</p>}</div>
+                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="prenom-panier">Prénom *</label><input id="prenom-panier" value={form.prenom} onChange={e=>setForm({...form,prenom:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Léa"/>{errors.prenom && <p className="mt-1 text-sm text-[#F08A7A]">{errors.prenom}</p>}</div>
               </div>
-              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="email-panier">Email *</label><input id="email-panier" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="vous@exemple.fr"/>{errors.email && <p className="mt-1 text-sm text-[#F08A7A]">{errors.email}</p>}</div>
-              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="telephone-panier">Téléphone *</label><div className="flex gap-2"><select aria-label="Indicatif téléphonique" value={form.indicatif} onChange={e=>setForm({...form,indicatif:e.target.value})} className="w-[115px] shrink-0 rounded-xl border border-[#3A2F1B] bg-black px-2 py-3 text-white">{COUNTRY_CODES.map(c=><option key={c.code} value={c.code}>{c.flag} {c.code} {c.country}</option>)}</select><input id="telephone-panier" type="tel" inputMode="tel" value={form.whatsapp} onChange={e=>setForm({...form,whatsapp:e.target.value})} className="min-w-0 flex-1 rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="06 73 49 15 85"/></div>{errors.whatsapp && <p className="mt-1 text-sm text-[#F08A7A]">{errors.whatsapp}</p>}</div>
-              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="adresse-panier">Adresse *</label><textarea id="adresse-panier" rows={2} value={form.adresse} onChange={e=>setForm({...form,adresse:e.target.value})} className="w-full resize-none rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Rue, numéro, bâtiment"/>{errors.adresse && <p className="mt-1 text-sm text-[#F08A7A]">{errors.adresse}</p>}</div>
+              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="email-panier">Email *</label><input id="email-panier" type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="vous@exemple.fr"/>{errors.email && <p className="mt-1 text-sm text-[#F08A7A]">{errors.email}</p>}</div>
+              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="telephone-panier">Téléphone *</label><div className="flex gap-2"><select aria-label="Indicatif téléphonique" value={form.indicatif} onChange={e=>setForm({...form,indicatif:e.target.value})} className="w-[115px] shrink-0 rounded-xl border border-[#5C4B2E] bg-[#26201A] px-2 py-3 text-white">{COUNTRY_CODES.map(c=><option key={c.code} value={c.code}>{c.flag} {c.code} {c.country}</option>)}</select><input id="telephone-panier" type="tel" inputMode="tel" value={form.whatsapp} onChange={e=>setForm({...form,whatsapp:e.target.value})} className="min-w-0 flex-1 rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="06 73 49 15 85"/></div>{errors.whatsapp && <p className="mt-1 text-sm text-[#F08A7A]">{errors.whatsapp}</p>}</div>
+              <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="adresse-panier">Adresse *</label><textarea id="adresse-panier" rows={2} value={form.adresse} onChange={e=>setForm({...form,adresse:e.target.value})} className="w-full resize-none rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Rue, numéro, bâtiment"/>{errors.adresse && <p className="mt-1 text-sm text-[#F08A7A]">{errors.adresse}</p>}</div>
               <div className="grid grid-cols-2 gap-2">
-                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="ville-panier">Ville *</label>{deliveryMethod==='main-propre' ? <select id="ville-panier" value={form.ville} onChange={e=>setForm({...form,ville:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white"><option value="">Choisissez votre ville…</option>{HANDOVER_CITIES.map(c=><option key={c} value={c}>{c}</option>)}</select> : <input id="ville-panier" value={form.ville} onChange={e=>setForm({...form,ville:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Ville"/>}{errors.ville && <p className="mt-1 text-sm text-[#F08A7A]">{errors.ville}</p>}</div>
-                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="code-postal-panier">Code postal *</label><input id="code-postal-panier" inputMode="numeric" value={form.codePostal} onChange={e=>setForm({...form,codePostal:e.target.value})} className="w-full rounded-xl border border-[#3A2F1B] bg-black px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="78800"/>{errors.codePostal && <p className="mt-1 text-sm text-[#F08A7A]">{errors.codePostal}</p>}</div>
+                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="ville-panier">Ville *</label>{deliveryMethod==='main-propre' ? <select id="ville-panier" value={form.ville} onChange={e=>setForm({...form,ville:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white"><option value="">Choisissez votre ville…</option>{HANDOVER_CITIES.map(c=><option key={c} value={c}>{c}</option>)}</select> : <input id="ville-panier" value={form.ville} onChange={e=>setForm({...form,ville:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="Ville"/>}{errors.ville && <p className="mt-1 text-sm text-[#F08A7A]">{errors.ville}</p>}</div>
+                <div><label className="mb-1.5 block text-sm font-bold text-white" htmlFor="code-postal-panier">Code postal *</label><input id="code-postal-panier" inputMode="numeric" value={form.codePostal} onChange={e=>setForm({...form,codePostal:e.target.value})} className="w-full rounded-xl border border-[#5C4B2E] bg-[#26201A] px-3.5 py-3 text-white placeholder:text-[#8A7F62]" placeholder="78800"/>{errors.codePostal && <p className="mt-1 text-sm text-[#F08A7A]">{errors.codePostal}</p>}</div>
               </div>
             </div>
-            <div className="mt-4 space-y-1.5 text-sm"><div className="flex justify-between"><span>Sous-total</span><strong>{fmt(subtotal)}</strong></div><div className="flex justify-between"><span>{deliveryLabel}</span><strong>{fmt(delivery)}</strong></div><div className="flex justify-between border-t border-[#3A2F1B] pt-2 text-base"><span>Total</span><strong className="text-[#E8C96A]">{fmt(total)}</strong></div></div>
+            <div className="mt-4 space-y-1.5 text-sm"><div className="flex justify-between"><span>Sous-total</span><strong>{fmt(subtotal)}</strong></div><div className="flex justify-between"><span>{deliveryLabel}</span><strong>{fmt(delivery)}</strong></div><div className="flex justify-between border-t border-[#5C4B2E] pt-2 text-base"><span>Total</span><strong className="text-[#E8C96A]">{fmt(total)}</strong></div></div>
             {apiError && <p role="alert" className="mt-3 rounded-xl border border-[#6B2A20] bg-[#3A1410] px-3 py-2.5 text-sm text-[#F8C7BE]">{apiError}</p>}
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">En cliquant sur Payer, vous êtes redirigé vers Stripe Checkout, qui affiche automatiquement le montant exact de votre panier — sans créer un nouveau lien à chaque fois.</p>
             <button onClick={submitOrder} disabled={saving || cart.length===0} className="gold-btn mt-4 w-full rounded-full py-3.5 text-sm font-bold disabled:opacity-50">{saving ? 'Paiement en cours…' : `Payer - ${fmt(total)}`}</button>

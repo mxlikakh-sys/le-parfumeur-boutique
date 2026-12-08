@@ -2,7 +2,7 @@
 // Modifie les prix ICI : la boutique et Stripe utilisent les mêmes.
 
 export type Gender = 'Femme' | 'Homme' | 'Mixte';
-export type Tier = 'Classique' | 'Luxe' | 'Luxury' | 'Étui' | 'Recharge Luxe';
+export type Tier = 'Classique' | 'Luxe' | 'Luxury' | 'Étui' | 'Recharge Luxe' | 'Recharge Classique';
 export type Product = { id:string; ref:string; name:string; brand:string; gender:Gender; tier:Tier; size:number; price:number; tag?:string; group?:string };
 export type CartItem = { product:Product; qty:number };
 export type Family = { key:string; ref:string; name:string; brand:string; gender:Gender; tier:Tier; variants:Product[] };
@@ -57,7 +57,8 @@ export function buildProducts(): Product[]{
   LUXE_50.forEach(([ref,name,brand,g,price,price15])=>{ out.push({id:`${ref}-15`,ref,name,brand,gender:g,tier:'Luxury',size:15,price:price15}); out.push({id:`${ref}-50`,ref,name,brand,gender:g,tier:'Luxury',size:50,price,tag:'Édition 50 ml'}); });
   return out;
 }
-export const PRODUCTS = buildProducts();
+// Les 15 ml ne sont plus proposés sur les fiches parfums : ils se commandent en recharge dans la rubrique Étuis.
+export const PRODUCTS = buildProducts().filter(p=>p.size!==15);
 export function groupProducts(list:Product[]): Family[]{
   const map = new Map<string,Family>();
   list.forEach(p=>{
@@ -127,10 +128,17 @@ export const RECHARGE_LUXE_PRODUCTS: Product[] = [
 ];
 
 export function isRechargeLuxe(p:Product){ return p.id.startsWith('RECHARGE-LUXE-'); }
-export function rechargeLuxeLabel(p:Product){ return isRechargeLuxe(p) ? `Recharge Luxe - ${p.name}` : p.name; }
+export function isRechargeClassique(p:Product){ return p.id.startsWith('RECHARGE-CL-'); }
+export function rechargeLuxeLabel(p:Product){ return isRechargeLuxe(p) ? `Recharge Luxe - ${p.name}` : isRechargeClassique(p) ? `Recharge Classique - ${p.name}` : p.name; }
 export const FREE_SHIPPING_THRESHOLD = 100;
 export const HANDOVER_CITIES = ['Houilles','Montesson','Sartrouville','Carrières-sur-Seine','Bezons','Maisons-Laffitte'];
 export const DELIVERY_PRICES = { domicile: 4.5, 'main-propre': 2 } as const;
 export type DeliveryMethod = keyof typeof DELIVERY_PRICES;
 /** Tous les produits vendables, indexés par id (utilisé par le serveur pour vérifier les prix). */
-export const PRODUCTS_BY_ID: Record<string,Product> = Object.fromEntries([...PRODUCTS, ...CASE_PRODUCTS, RECHARGE_PRODUCT, ...RECHARGE_LUXE_PRODUCTS].map(p=>[p.id,p]));
+// Recharges Classiques — une par parfum Classique, 15 ml à 11,90 €.
+export const RECHARGE_CLASSIQUE_PRODUCTS: Product[] = ([
+  ...CLASSIC_FEMME.map(([ref,name,brand])=>({ref,name,brand,gender:'Femme' as Gender,group:'Femme Classique'})),
+  ...CLASSIC_HOMME.map(([ref,name,brand])=>({ref,name,brand,gender:'Homme' as Gender,group:'Homme Classique'})),
+  ...CLASSIC_MIXTE.map(([ref,name,brand])=>({ref,name,brand,gender:'Mixte' as Gender,group:'Mixte Classique'})),
+]).map(r=>({ id:`RECHARGE-CL-${r.ref}`, ref:r.ref, name:r.name, brand:r.brand, gender:r.gender, tier:'Recharge Classique' as Tier, size:15, price:11.9, group:r.group }));
+export const PRODUCTS_BY_ID: Record<string,Product> = Object.fromEntries([...PRODUCTS, ...CASE_PRODUCTS, RECHARGE_PRODUCT, ...RECHARGE_LUXE_PRODUCTS, ...RECHARGE_CLASSIQUE_PRODUCTS].map(p=>[p.id,p]));
