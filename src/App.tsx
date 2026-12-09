@@ -33,6 +33,7 @@ import type { Gender, Tier, Product, CartItem, Family, Category, Luxe3070, Luxe5
 import luxuryFemmeBlanc50Image from './assets/luxury-femme-blanc-50ml.jpg';
 import luxuryMixteBlanc50Image from './assets/luxury-mixte-blanc-50ml.jpg';
 import luxuryMixteNoir50Image from './assets/luxury-mixte-noir-50ml.jpg';
+import { ReviewsSection, ReviewsAdmin } from './Reviews';
 import heroCoffretImage from './assets/hero-coffret-olfazeta.jpg';
 import luxeHomme70Image from './assets/7fd4f1c965a02d6f-img-u7534935108853254778-4.jpg';
 
@@ -217,15 +218,8 @@ function getSimilar(f:Family): Family[] {
   const merged = [...sameGenderTier, ...sameGender].filter((x,i,a)=>a.findIndex(y=>y.ref===x.ref)===i);
   return merged.slice(0,3);
 }
-const REVIEWS = [
-  {name:'Léa',city:'Houilles',product:'Black Opium · 30 ml',text:'Livraison en main propre super rapide, le parfum sent trop bon ! On m’a demandé ce que je portais toute la journée.'},
-  {name:'Karim',city:'Sartrouville',product:'Sauvage · 70 ml',text:'Commande simple, prix imbattable pour un 70 ml. La tenue est vraiment là, du matin au soir.'},
-  {name:'Emma',city:'Montesson',product:'J’Adore · 15 ml',text:'J’ai pris le 15 ml pour tester, je suis conquise. Le flacon est superbe et l’accueil est adorable.'},
-  {name:'Sofia',city:'Bezons',product:'La Vie Est Belle · 30 ml',text:'Enfin un parfum qui sent le luxe sans se ruiner. Livraison rapide, emballage soigné, je recommande.'},
-  {name:'Mehdi',city:'Maisons-Laffitte',product:'One Million · 70 ml',text:'Mon classique préféré, au meilleur prix. Commande en main propre en 2 minutes, parfait.'},
-];
 const FAQS = [
-  {q:'Comment commander ?',a:'Choisissez votre parfum et votre format (15, 30 ou 70 ml pour les Classiques, 15, 30, 50 ou 70 ml selon la référence pour le Luxe), ajoutez-le au panier, puis validez avec vos coordonnées. Vous recevez un numéro de commande.'},
+  {q:'Comment commander ?',a:'Choisissez votre parfum et votre format (30 ou 70 ml pour les Classiques et le Luxe, 50 ml pour la plupart des Luxury ; le 15 ml se commande en recharge dans la rubrique Étuis), ajoutez-le au panier, puis validez avec vos coordonnées. Vous recevez un numéro de commande.'},
   {q:'Combien de temps pour la livraison ?',a:'Livraison en 8 à 10 jours ouvrables via Chogan — comptez 8 à 10 jours ouvrables. Romain commande sur Chogan avec votre adresse, Chogan vous envoie directement en 8 à 10 jours ouvrables. Pas besoin de stock, pas de double envoi. Main propre 2 € à Houilles, Montesson, Sartrouville, Carrières-sur-Seine, Bezons ou Maisons-Laffitte. Domicile 4,50 €, gratuit dès 100 €.'},
   {q:'Comment payer ?',a:'Uniquement par Carte par Stripe — Carte, Apple Pay, Bancontact ou Google Pay. Le montant affiché sur la page de paiement Stripe est le total du panier, calculé automatiquement.'},
   {q:'Puis-je retourner un parfum ?',a:'Les parfums ouverts ne sont ni repris, ni échangés, pour des raisons d’hygiène. En cas de souci sur une commande, contactez Le ParfumeuR par e-mail.'},
@@ -733,23 +727,8 @@ export default function App(){
         </div>
       </section>
 
-      {/* AVIS CLIENTS */}
-      <section id="avis" className="border-y border-[#5C4B2E] bg-[#221D17]">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-          <p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">ILS NOUS FONT CONFIANCE</p><h2 className="gold-text mt-2 font-serif-luxe text-3xl font-semibold sm:text-5xl">Ils ont trouvé leur signature.</h2>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {REVIEWS.map(r=>(
-              <figure key={r.name+r.city} className="flex flex-col rounded-[22px] border border-[#5C4B2E] bg-[#26201A] p-5">
-                <blockquote className="flex-1 text-sm leading-relaxed text-white [overflow-wrap:anywhere]">“{r.text}”</blockquote>
-                <figcaption className="mt-4 border-t border-[#5C4B2E] pt-3"><p className="text-sm font-bold text-white">{r.name} · {r.city}</p><p className="mt-0.5 text-sm text-[var(--muted)]">A acheté : {r.product}</p></figcaption>
-              </figure>
-            ))}
-            <div className="flex flex-col justify-center rounded-[22px] border border-dashed border-[#D4AF37]/70 bg-[#26201A] p-5 text-center">
-              <p className="font-serif-luxe text-2xl font-semibold text-white">Votre avis compte.</p><p className="mt-2 text-sm text-[var(--muted)]">Après votre commande, racontez-nous votre parfum sur Instagram.</p><button onClick={goShop} className="mt-4 rounded-full border border-[#D4AF37] px-5 py-3 text-sm font-bold text-[#E8C96A]">Trouver mon parfum</button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* AVIS CLIENTS (vrais avis, validés par Romain) */}
+      <ReviewsSection />
 
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
@@ -783,6 +762,7 @@ export default function App(){
         <div className="max-w-4xl rounded-[22px] border border-[#5C4B2E] bg-[#2E271F] p-5 sm:p-6"><p className="text-sm font-bold tracking-[.28em] text-[#E8C96A]">TRANSPARENCE</p><h2 className="mt-2 font-serif-luxe text-3xl font-semibold text-white sm:text-4xl">Des parfums inspirés des grandes maisons.</h2><p className="mt-4 text-[15px] leading-relaxed text-[var(--muted)]">Tous les produits ont été créés à partir de parfums connus, en s’en inspirant. Toute référence aux marques ou noms est utilisée uniquement de façon descriptive. Les marques appartiennent à leurs propriétaires. Produit original CHOGAN / OLFAZETA. Les parfums ouverts ne sont ni repris, ni échangés.</p></div>
       </section>
 
+      <ReviewsAdmin />
       {/* FOOTER */}
       <footer className="border-t border-[#5C4B2E] bg-[#26201A] text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
