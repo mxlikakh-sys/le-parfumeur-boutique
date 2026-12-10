@@ -34,3 +34,7 @@ Bancontact / Apple Pay / Google Pay : à activer dans Stripe → Paramètres →
 - Textes et mise en page : `src/App.tsx`
 - Couleurs et polices : `src/index.css`
 - Photos : `src/assets/` (fond de l'accueil : `hero-coffret-olfazeta.jpg`)
+
+## Avis clients
+
+Les avis sont stockés dans Upstash Redis (Vercel → Storage). Pour valider les avis : ouvrir le-parfumeur-boutique.vercel.app/#admin et entrer le mot de passe ADMIN_PASSWORD.
